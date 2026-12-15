@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harit's room design</title>
-<meta name="claude:search" content="Interactive 3D bedroom and creator room design with four matte colour schemes, closed wardrobe, closed gear rack for bags and a helmet, L-shaped desk, low bed with lit shelf headboard and framed posters. Turn the room, switch schemes, light and doors, add your own poster images, then read the floor plan, finishes and electrical list for the contractor. An interior design mockup and work brief.">
+<meta name="claude:search" content="Picture gallery and interactive 3D bedroom and creator room design with four matte colour schemes, closed wardrobe, closed gear rack for bags and a helmet, L-shaped desk, low bed with lit shelf headboard and framed posters. Turn the room, switch schemes, light and doors, add your own poster images, then read the floor plan, finishes and electrical list for the contractor. An interior design mockup and work brief.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f0ea,#1f1d1b);--ink:light-dark(#2b2723,#f1ece4);--soft:light-dark(#675f56,#b8afa3);--line:light-dark(#d6cfc4,#45403a);--on:light-dark(#2b2723,#f1ece4);--onink:light-dark(#fff,#23211e);--stage:light-dark(#d9d2c7,#171614);--card:light-dark(#fbf9f5,#282522);--acc:#b5764a}
@@ -56,13 +56,27 @@ th{font-weight:600;color:var(--soft)}
 ul.q{padding-left:20px;margin:0}ul.q li{margin:6px 0}
 .scroll{overflow-x:auto}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.gal{background:#1b1a18;color:#f1ece4;padding:clamp(22px,4vw,44px) max(4vw,16px) 26px}
+.gal h1{font-size:clamp(32px,5vw,52px);margin:0 0 6px}.gal p{color:#cfc6ba;font-size:16px;max-width:62ch}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px 0 0;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(88%,820px);scroll-snap-align:center;margin:0}
+.strip img{width:100%;aspect-ratio:800/474;object-fit:cover;border-radius:12px;display:block;background:#2a2724}
+.strip figcaption{color:#f1ece4;font-size:16px;margin-top:8px}.strip figcaption span{color:#a99f92;display:block;font-size:14px}
+.gnav{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}.gnav button{color:#f1ece4;border-color:#4b4640}
+.gnav a{color:#e8c39a;margin-left:auto;font-size:15px}
 @media(max-width:700px){main{display:block;height:auto}#stage{height:62vh;min-height:340px}aside{overflow:visible;border:0}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="gal" aria-label="Pictures of the room design">
+<h1>Harit's room</h1>
+<p>The new design for my bedroom: a full wardrobe wall, a big L-shaped desk, a lit bed and a mirror column, all in matte grey and walnut. Swipe through the pictures, then scroll down to walk around it in 3D.</p>
+<div class="strip" id="strip"><figure><img src="images/1-walking-in.jpg" alt="Walking in" loading="lazy"><figcaption>Walking in<span>Wardrobe on the left, bed in the far corner, desk and mirror on the right</span></figcaption></figure><figure><img src="images/2-from-the-bed.jpg" alt="From the bed" loading="lazy"><figcaption>From the bed<span>The monitor faces the bed, with the mirror column beside the desk</span></figcaption></figure><figure><img src="images/3-whole-room.jpg" alt="The whole room" loading="lazy"><figcaption>The whole room<span>Seen from above, laid out on the real floor plan</span></figcaption></figure><figure><img src="images/4-wardrobe.jpg" alt="Wardrobe" loading="lazy"><figcaption>Wardrobe<span>Floor to ceiling, flush doors, lofts for luggage, a lit display niche</span></figcaption></figure><figure><img src="images/5-desk.jpg" alt="L-shaped desk" loading="lazy"><figcaption>L-shaped desk<span>Wood top, lit slats, drawers, closed cabinets above</span></figcaption></figure><figure><img src="images/6-bed.jpg" alt="Bed" loading="lazy"><figcaption>Bed<span>5 by 6.5 ft, lit shelf headboard with charging points, posters above</span></figcaption></figure><figure><img src="images/7-mirror.jpg" alt="Mirror and gear column" loading="lazy"><figcaption>Mirror and gear column<span>Full-length mirror door hiding shoes, bags, helmet and supplements</span></figcaption></figure></div>
+<div class="gnav"><button id="gprev" aria-label="Previous picture">Previous</button><button id="gnext" aria-label="Next picture">Next</button><a href="#stage">Explore in 3D</a></div>
+</section>
 <main>
 <div id="stage"><div id="msg" role="status">Loading the 3D room</div><div id="views" role="group" aria-label="Views"></div></div>
 <aside>
-<h1>Harit's room</h1>
+<h1>Explore in 3D</h1>
 <p>Drag to turn, scroll or pinch to zoom. Pick a view under the room. Sizes are guesses until the room is measured.</p>
 <fieldset><legend>Colour scheme</legend><div id="con"></div></fieldset>
 <fieldset><legend>Light</legend><div class="row" data-k="light"></div></fieldset>
@@ -150,8 +164,8 @@ ul.q{padding-left:20px;margin:0}ul.q li{margin:6px 0}
 <script>
 {
 const $=s=>document.querySelector(s), msg=$('#msg'), stage=$('#stage');
-const DEF={concept:'duo',light:'evening',doors:'closed',posters:'3',bed:'5',W:10.4,L:13.6,H:9.5,view:'door'};
-let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('room3d-v4')||'{}')}}catch(e){}
+const DEF={concept:'night',light:'evening',doors:'closed',posters:'3',bed:'5',W:10.4,L:13.6,H:9.5,view:'door'};
+let S={...DEF};try{S={...DEF,...JSON.parse(localStorage.getItem('room3d-v5')||'{}')}}catch(e){}
 const CON={
  soft:{n:'Warm white and oak',note:'All light and calm. Closest to your first off-white brief.',wall:'#efebe4',accent:'#e6dfd4',carc:'#dcd2c3',wood:'#e0c39d',inner:'#e0c39d',floor:'#dcd7cf',curtain:'#ece6dc',sheet:'#f6f3ee',throw:'#c4b8a6',cloth:'#cfc4b3',frame:'#c9a57a',handle:'#2b2825',rug:'#e2dbcf',tw:'Warm white',ta:'Light greige',tc:'Warm beige',tWood:'Light oak',tCur:'Off-white linen'},
  duo:{n:'Off-white and charcoal',note:'Light walls, charcoal units, oak and warm light. Clean on camera.',wall:'#eeeae3',accent:'#d8d3cb',carc:'#3c3b39',wood:'#c99e6e',inner:'#c99e6e',floor:'#d2cec7',curtain:'#e8e3da',sheet:'#f3f1ec',throw:'#77736d',cloth:'#5a5753',frame:'#1f1e1c',handle:'#151413',rug:'#cfc9bf',tw:'Off-white',ta:'Pale grey',tc:'Charcoal',tWood:'Natural oak',tCur:'Off-white linen'},
@@ -162,7 +176,7 @@ const VIEWS={door:'Walking in',whole:'Whole room',wardrobe:'Wardrobe',desk:'L de
 const PN=['P1','P2','P3'];
 let R,scene,cam,ctl,root,walls={},lights={},need=true,anim=null,D={};
 const ft=.3048;
-const save=()=>{try{localStorage.setItem('room3d-v4',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('room3d-v5',JSON.stringify(S))}catch(e){}};
 let PS=[null,null,null];try{PS=JSON.parse(localStorage.getItem('room3d-posters')||'[null,null,null]')}catch(e){}
 const saveP=()=>{try{localStorage.setItem('room3d-posters',JSON.stringify(PS))}catch(e){}};
 
@@ -451,4 +465,9 @@ function start(){
 }
 start();
 }
+</script>
+<script>
+{const st=document.getElementById('strip'),step=d=>{const f=st.querySelector('figure');st.scrollBy({left:d*(f.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('gprev').addEventListener('click',()=>step(-1));document.getElementById('gnext').addEventListener('click',()=>step(1));
+st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});}
 </script></body></html>
