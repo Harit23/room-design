@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose our tile colours</title>
+<meta name="claude:search" content="Tile colour chooser for the flat: warm matte floor tiles for the hall and rooms, light and dark kitchen tiles, and washroom tiles, with a live preview. Also called tile options, tile samples or tile catalogue.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191b1c);--ink:light-dark(#22282a,#eef0ee);--soft:light-dark(#5a6467,#a9b2b3);--line:light-dark(#d5dadb,#3a4042)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:calc(min(62vw,46vh) + 96px)}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:24px max(4vw,16px) 64px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(24px,3.2vw,30px)}h3{font-size:19px;margin:24px 0 0}
+p{margin:6px 0 0;max-width:64ch;color:var(--soft)}
+button{font:600 16px Figtree,system-ui,sans-serif;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #4a90b8;outline-offset:3px}
+.b{min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(--line);background:none}.b[aria-pressed=true],#copy{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 48px;margin-top:20px;align-items:start}
+.view{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0}
+.stage{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:8px;container-type:inline-size;background:#efe6da}
+.stage>div{position:absolute;inset:0}.stage[data-s=bath] .kit,.stage[data-s=kit] .bath{display:none}
+.stage i{position:absolute;display:block}
+.fl{position:absolute;left:0;right:0;bottom:0;overflow:hidden;perspective:60cqw;perspective-origin:50% -20%}.fl i{left:-60%;width:220%;top:0;height:420%;transform-origin:50% 0;transform:rotateX(66deg)}
+.fl:after{content:"";position:absolute;inset:0;background:linear-gradient(#0005,#0000 35%)}
+section{margin-bottom:52px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 14px;margin-top:14px}
+.t{display:block;align-self:start;padding:0;border:0;background:none;text-align:left;font-weight:500;line-height:1.3}.t i{display:block;aspect-ratio:1/1.15;background-size:cover;border-radius:3px;box-shadow:0 0 0 1px var(--line);margin-bottom:9px}.t[aria-pressed=true] i{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}.t[aria-pressed=true]{font-weight:600}.t span{display:block;font-weight:400;color:var(--soft);font-size:14px}
+#pick{list-style:none;margin:14px 0 18px;padding:0}#pick li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}#pick i{display:block;height:52px;background-size:cover;border-radius:3px;box-shadow:0 0 0 1px var(--line)}#pick b,#pick span{display:block}#pick span{color:var(--soft)}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr);gap:20px}.stage{max-height:46vh;width:100%}.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}}
+@media(min-width:821px){.view{top:16px}html{scroll-padding-top:16px}}
+</style></head><body><a href="../home/" style="display:block;padding:12px max(4vw,16px);font:600 16px Figtree,system-ui,sans-serif;color:inherit">← All our pages</a><main>
+<h1>Choose our tile colours</h1>
+<p>Tap any tile and the picture changes. Your choices stay saved on this device.</p>
+<div class="wrap"><div class="view"><div class="stage" data-s="kit" role="img" aria-label="Preview of the chosen tiles">
+<div class="kit"><i style="left:0;right:0;top:0;height:6%;background:#f8f4ed"></i>
+<i id="sp" style="left:14%;right:16%;top:27%;height:17%"></i><i style="left:14%;right:16%;top:27%;height:17%;background:linear-gradient(#ffdfa870,#0000 75%)"></i>
+<i style="left:14%;width:32%;top:6%;height:20.4%;background:#3a332d"></i><i style="left:13.6%;right:0;top:49.8%;height:19%;background:#2a2522"></i><i class="up" style="left:14%;width:18%;top:6%;height:20.5%"></i><i class="up" style="left:32.3%;width:14%;top:6%;height:20.5%"></i><i class="up" style="left:62%;width:22%;top:6%;height:20.5%"></i>
+<i style="left:51%;width:6.5%;top:6%;height:17%;background:#2b2a29"></i><i style="left:46.8%;width:15%;top:23%;height:3.5%;background:#1c1b1a"></i><i style="left:14%;right:16%;top:26.3%;height:.9%;background:#fff1cf"></i>
+<i id="top" style="left:13%;right:16%;top:43%;height:4.4%;clip-path:polygon(1.5% 0,100% 0,100% 100%,0 100%)"></i><i id="edge" style="left:13%;right:16%;top:47.4%;height:2.4%;filter:brightness(.82)"></i>
+<i style="left:47%;width:15%;top:43.6%;height:2.6%;background:#161616;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)"></i><i style="left:49%;width:5.4%;top:37.8%;height:6%;background:linear-gradient(90deg,#8d8f91,#d4d6d7 40%,#7d7f81);border-radius:2px 2px 5px 5px"></i>
+<i style="left:20%;width:2.6%;top:37.5%;height:6.6%;background:#c98a2c;border-radius:2px"></i><i style="left:23.4%;width:2.6%;top:38.5%;height:5.6%;background:#a3331b;border-radius:2px"></i><i style="left:72%;width:6%;top:33%;height:11%;background:#a9774a;border-radius:3px"></i>
+<i class="lo" style="left:13.6%;width:16.6%;top:49.8%;height:19%"></i><i class="lo" style="left:30.5%;width:16.6%;top:49.8%;height:19%"></i><i class="lo dr" style="left:47.4%;width:18%;top:49.8%;height:19%"></i><i class="lo" style="left:65.7%;width:18%;top:49.8%;height:19%"></i>
+<i class="lo" style="left:84.2%;right:0;top:6%;height:62.8%"></i><i style="left:86%;right:1.6%;top:30%;height:17%;background:#191919;border-radius:2px"></i><i style="left:87%;right:2.6%;top:32%;height:.8%;background:#c4c6c8"></i>
+<i style="left:13.6%;right:0;top:68.8%;height:2.4%;background:#171615"></i><i style="left:0;width:13%;top:68.8%;height:2.4%" id="sk"></i>
+<div class="fl" style="top:71.2%"><i id="fl"></i></div></div>
+<div class="bath"><i id="bw" style="left:0;right:0;top:0;height:74%"></i><i style="left:0;right:0;top:0;height:74%;background:radial-gradient(60% 70% at 32% 28%,#ffe3b255,#0000 70%)"></i>
+<i style="left:20%;width:24%;top:12%;height:30%;background:linear-gradient(135deg,#dfe7e8,#a9b7ba);border:.5cqw solid #1d1c1b;box-shadow:0 0 5cqw #ffdf9d"></i>
+<i style="left:16%;width:32%;top:52%;height:2.4%;background:#f4f0e9"></i><i style="left:16.6%;width:30.8%;top:54.4%;height:12%;background:linear-gradient(90deg,#65432c,#714c33 50%,#65432c)"></i><i style="left:25%;width:14%;top:47%;height:5.2%;background:#fbfaf7;border-radius:0 0 3cqw 3cqw"></i><i style="left:31.6%;width:.9%;top:43%;height:9%;background:#1d1c1b"></i>
+<i style="left:70%;width:.8%;top:14%;height:34%;background:#1d1c1b"></i><i style="left:70%;width:12%;top:14%;height:1.1%;background:#1d1c1b"></i><i style="left:77%;width:10%;top:15%;height:1.8%;background:#1d1c1b"></i><i style="left:67.6%;width:6%;top:47%;height:2%;background:#1d1c1b"></i>
+<div class="fl" style="top:74%"><i id="bf"></i></div></div></div>
+<div class="row" role="group" aria-label="Preview"><button class="b" data-v="kit">Kitchen and hall</button><button class="b" data-v="bath">Washroom</button></div></div>
+<div id="opts"></div></div>
+<section style="margin-top:20px"><h2>What you picked</h2><ul id="pick"></ul><button class="b" id="copy">Copy my choices</button>
+<p style="margin-top:14px">Colours shift on a phone screen, and these are drawn samples, not a brand's products. Show the picture at the shop, then compare real tiles at home in daylight and evening light.</p></section>
+</main><script>
+{const $=s=>document.querySelector(s);
+// id, name, note, base colour, kind, vein colour
+const FLOOR=[['ivory','Light ivory','Suggested. Bright and calm','#e4dacd','v','#b9a68c'],['cream','Warm cream','Lightest, shows dirt sooner','#eee5d3','m'],['beige','Warm beige','Hides dust well','#d9c8ae','m'],['trav','Travertine','Soft bands, very warm','#dcc9ab','b','#b99b72'],['sand','Honey sand','Golden and cosy','#d2b88f','m'],['greige','Warm greige','Between grey and beige','#c8bbaa','v','#9d8c78'],['terr','Beige terrazzo','Small chips, hides stains','#ddd0bc','t'],['taupe','Soft taupe','Darker, cosier rooms','#b3a18c','m'],['clay','Pale terracotta','The warmest colour','#cfa386','m']];
+const LIGHT=[['wv','Warm white, beige veins','Suggested. Goes with everything','#f1ebe0','v','#a58a68'],['pw','Plain warm white','Cleanest look','#f3eee4','p'],['gv','White, gold veins','Richer look','#f4efe6','v','#c0923f'],['ct','Cream travertine','Warm, soft bands','#e6d8bf','b','#c0a47a'],['gs','Light greige stone','Hides haldi marks better','#cfc4b5','m'],['lt','Light terrazzo','Small chips hide stains','#e9e2d6','t']];
+const DARK=[['bv','Black, thin veins','Suggested dark. Bold','#2b2927','v','#9a8b78'],['bg','Black, gold veins','Richest look','#211f1d','v','#c0923f'],['cs','Charcoal stone','Soft and plain','#474543','m'],['es','Espresso brown','Warm dark','#46352a','v','#9b7a5c'],['gm','Deep green marble','Best with oak','#2f4238','v','#a9bba9'],['ws','Warm slate grey','Easiest dark to keep clean','#6b645c','m']];
+const WASH=[['sa','Light sand','Suggested for parents','#d4c5b0','m'],['iv','Light ivory','Same as the floor option','#e4dacd','v','#b9a68c'],['wt','Travertine','Spa look','#dcc9ab','b','#b99b72'],['sg','Stone grey',"Suggested for Harit",'#968a7d','m'],['tp','Warm taupe','Hides water marks','#b3a18c','m'],['ch','Charcoal stone','Dark, needs good light','#4d4a47','m'],['sl','Soft sage','Fresh and calm','#a9b09a','m'],['te','Terracotta','Warm and earthy','#b98263','m']];
+const CAB=[['warm','Greige and oak','#cbbca8','#d4c7b5'],['sage','Green and oak','#55655a','#5e6e62'],['char','Charcoal','#4e4c4a','#565452'],['must','Grey and mustard','#857d74','#cf9a1e']];
+const all=Object.fromEntries([['f',FLOOR],['k',[...LIGHT,...DARK]],['w',WASH],['h',WASH],['c',CAB]]);
+const S={f:'ivory',k:'wv',w:'sa',h:'sg',c:'warm',v:'kit',who:'w'};try{Object.assign(S,JSON.parse(localStorage.getItem('tiles-v1')||'{}'))}catch(e){}
+for(const q in all)if(!all[q].some(o=>o[0]===S[q]))S[q]=all[q][0][0];
+const of=q=>all[q].find(o=>o[0]===S[q]);
+// ---- drawn tile faces
+const W=300,H=600,cache={};
+function face(o){const key='x'+o[3]+o[4]+(o[5]||'');if(cache[key])return cache[key];let s=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,7)||7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),k=o[4];g.fillStyle=o[3];g.fillRect(0,0,W,H);
+const dots=(n,a)=>{for(let i=0;i<n;i++){const R=10+r()*70;const q=r()>.5?'255,250,240':'60,40,25',A=r()*a*1.7;g.save();g.translate(r()*W,r()*H);g.rotate(r()*3);g.scale(1,.5);const G=g.createRadialGradient(0,0,0,0,0,R*1.4);G.addColorStop(0,`rgba(${q},${A})`);G.addColorStop(1,`rgba(${q},0)`);g.fillStyle=G;g.fillRect(-R*1.4,-R*1.4,R*2.8,R*2.8);g.restore()}};
+if(k!=='p')dots(k==='m'?420:160,k==='m'?.055:.035);
+if(k==='v')for(let i=0;i<7;i++){g.strokeStyle=o[5];g.lineWidth=.7+r()*(i<2?2.6:1.2);g.globalAlpha=.25+r()*.45;let x=r()*W-60,y=r()*H-80;g.beginPath();g.moveTo(x,y);for(let j=0;j<13;j++){x+=8+r()*38;y+=12+r()*62-(r()>.8?40:0);g.lineTo(x,y)}g.stroke()}
+if(k==='b')for(let y=0;y<H;){const h=3+r()*20;g.globalAlpha=.06+r()*.24;g.fillStyle=r()>.35?o[5]:'#fff6e4';g.beginPath();g.moveTo(0,y);const a=r()*7-3,b=r()*7-3;g.bezierCurveTo(W*.3,y+a,W*.7,y+b,W,y);g.lineTo(W,y+h);g.bezierCurveTo(W*.7,y+h+b,W*.3,y+h+a,0,y+h);g.fill();y+=h+r()*9}
+g.globalAlpha=1;
+if(k==='t')for(let i=0;i<650;i++){g.fillStyle=['#a98d6b','#8b7762','#f6f0e4','#c39f78','#6f655a'][r()*5|0];g.globalAlpha=.75;const x=r()*W,y=r()*H,q=2+r()*5.5,n=5;g.beginPath();for(let j=0;j<n;j++){const a=j/n*6.28+r()*.7;g.lineTo(x+Math.cos(a)*q*(.6+r()*.6),y+Math.sin(a)*q*(.6+r()*.6))}g.fill()}
+g.globalAlpha=.05;for(let i=0;i<5000;i++){g.fillStyle=r()>.5?'#fff':'#000';g.fillRect(r()*W,r()*H,1.4,1.4)}g.globalAlpha=1;return cache[key]={c,u:`url(${c.toDataURL('image/jpeg',.88)})`}}
+const dk=h=>parseInt(h.slice(1,3),16)<130;
+// tiles with joints: 'o' third offset 2x4, 'g' upright grid 2x4, 's' square 2x2
+function laid(o,m){const key=o[3]+o[4]+(o[5]||'')+m;if(cache[key])return cache[key];const f=face(o).c,n=3,sq=m==='s',h=sq?W:H,c=document.createElement('canvas');c.width=W*n/2;c.height=h/2*(sq?3:1);const g=c.getContext('2d');g.scale(.5,.5);g.strokeStyle=dk(o[3])?'rgba(0,0,0,.6)':'rgba(70,52,34,.5)';g.lineWidth=5;
+for(let i=0;i<n;i++)for(let j=-1;j<(sq?3:1);j++){const y=j*h+(m==='o'?i*H/3:0);g.save();g.beginPath();g.rect(i*W,y,W,h);g.clip();const fl=(i+j)%2;g.translate(i*W+W/2,y+h/2);if(fl)g.rotate(Math.PI);g.drawImage(f,-W/2,-H/2);g.restore();g.strokeRect(i*W,y,W,h)}
+return cache[key]=`url(${c.toDataURL('image/jpeg',.85)})`}
+const bg=(id,u,z)=>{const e=$(id).style;e.backgroundImage=u;e.backgroundSize=z};
+function draw(){const f=of('f'),k=of('k'),w=of(S.who),c=of('c');
+bg('#fl',laid(f,'o'),'33cqw 22cqw');bg('#sk',face(f).u,'22cqw');for(const i of['#sp','#top','#edge'])bg(i,face(k).u,'34cqw');
+bg('#bw',laid(w,'g'),'37.5cqw 25cqw');bg('#bf',laid(w,'s'),'37.5cqw 37.5cqw');
+const ln='linear-gradient(#0000 97%,#0006 97%)';document.querySelectorAll('.up').forEach(e=>e.style.background=`linear-gradient(90deg,#0003 0 1px,#0000 1px),${c[3]}`);document.querySelectorAll('.lo').forEach(e=>e.style.background=`linear-gradient(90deg,#0005 0 2px,#0000 2px),${e.classList.contains('dr')?'repeating-linear-gradient(#0000 0 31%,#0007 31% 33.3%),':'linear-gradient(#0007 0 3%,#0000 3%),'}${c[2]}`);
+$('.stage').dataset.s=S.v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.v));
+document.querySelectorAll('[data-q]').forEach(b=>{const q=b.dataset.q==='w'?S.who:b.dataset.q;b.setAttribute('aria-pressed',S[q]===b.dataset.o)});document.querySelectorAll('[data-who]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===S.who));
+$('#pick').innerHTML=lines().map(l=>`<li><i style='background-image:${face(l[0]).u}'></i><div><b>${l[1]}: ${l[0][1]}</b><span>${l[2]}</span></div></li>`).join('');
+try{localStorage.setItem('tiles-v1',JSON.stringify(S))}catch(e){}}
+const lines=()=>[[of('f'),'Hall, kitchen and room floor','Matte, 2 x 4 ft, about 1,050 sq ft with skirting'],[of('k'),'Kitchen platform and wall behind it',`With ${of('c')[1].toLowerCase()} cabinets. Size after the kitchen is measured again`],[of('w'),"Parents' and common washrooms",'Walls 2 x 4 ft, about 410 sq ft. Anti-skid floor 2 x 2 ft, about 72 sq ft'],[of('h'),"Harit's washroom",'Walls 2 x 4 ft, about 215 sq ft. Anti-skid floor 2 x 2 ft, about 41 sq ft']];
+const grid=(q,l)=>`<div class="g">${l.map(o=>`<button class="t" data-q="${q}" data-o="${o[0]}"><i style='background-image:${face(o).u}'></i>${o[1]}<span>${o[2]}</span></button>`).join('')}</div>`;
+$('#opts').innerHTML=`<section><h2>Hall and room floor</h2><p>Warm colours, all matte, one tile everywhere.</p>${grid('f',FLOOR)}</section>
+<section><h2>Kitchen tiles</h2><p>For the platform and the wall behind it.</p><h3>Light</h3>${grid('k',LIGHT)}<h3>Dark</h3>${grid('k',DARK)}<h3>See it with these cabinets</h3><div class="row">${CAB.map(c=>`<button class="b" data-q="c" data-o="${c[0]}">${c[1]}</button>`).join('')}</div></section>
+<section><h2>Washroom tiles</h2><p>Walls up to the ceiling, with the same colour in anti-skid on the floor.</p><div class="row" role="group" aria-label="Which washroom"><button class="b" data-who="w">Parents' and common</button><button class="b" data-who="h">Harit's</button></div>${grid('w',WASH)}</section>`;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.v)S.v=d.v;else if(d.who){S.who=d.who;S.v='bath'}else if(d.q){S[d.q==='w'?S.who:d.q]=d.o;S.v=d.q==='w'?'bath':'kit'}
+else if(b.id==='copy'){const t='Our tile choices\n'+lines().map(l=>`${l[1]}: ${l[0][1]}. ${l[2]}.`).join('\n');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Copied':'Could not copy';setTimeout(()=>b.textContent='Copy my choices',2000);return}
+draw()});draw()}
+</script></body></html>

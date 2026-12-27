@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our house plan</title>
+<meta name="claude:search" content="A whole-house renovation plan with a 3D model and a floor plan that switch between the flat today and the new layout. Shows each room's changes, colour schemes, kitchen looks, TV wall options, wall-breaking checks and open questions. Warm walnut and greige look. Also called a home redesign, floor plan or interior brief.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1512);--ink:light-dark(#2b1f18,#f1e8dc);--soft:light-dark(#6d5d51,#b9a898);--line:light-dark(#ddd1c3,#43362d);--panel:light-dark(#efe7dc,#2a211b);--deep:#3a281e;--glow:#ffd08a;--cut:light-dark(#c9421f,#ff8a66);--blue:light-dark(#1f5f8f,#8cc6ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(27px,3.4vw,36px);margin-bottom:10px}h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.top{background:var(--deep);color:#f6ecdf;padding-top:24px;padding-bottom:24px}
+.top p{color:#dccbb9;margin:8px 0 0}
+button{font:500 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.top button{border-color:#7b6252}.top button[aria-pressed=true]{background:var(--glow);color:#2b1f18;border-color:var(--glow)}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:16px}
+.big button{font-size:18px;min-height:50px;padding-inline:22px}
+#stage{position:relative;height:min(78vh,820px);min-height:420px;border-radius:12px;overflow:hidden;background:#37363a}
+#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y!important}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:#f6ecdf;padding:20px;text-align:center}
+#rooms{margin-bottom:12px}#views{margin-top:12px}#cap{min-height:3.1em;margin:12px 0 8px;color:#f6ecdf}
+.zm{position:absolute;right:12px;bottom:12px;display:grid;gap:8px}.zm button{width:44px;padding:0;background:#2b1f18cc;color:#fff;font-size:20px}
+#parts{display:flex;gap:8px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:thin;scrollbar-color:#7b6252 transparent}#parts button{flex:none}
+#sheet figure{margin:22px 0 0}#sheet svg{display:block;width:100%;height:auto;background:#fff;border-radius:8px}#sheet figcaption{margin-top:8px;font-weight:600}#sheet .wide svg{max-width:960px}#sheet svg.big{min-width:640px}
+.els{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 28px;align-items:end}
+#key{columns:3 250px;max-width:none;column-gap:36px}#key li{margin-bottom:7px;break-inside:avoid}
+.opts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:14px;border-top:1px solid #5d483b;padding-top:14px}.opts div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.opts span{color:#dccbb9;font-size:15px}
+.scroll{overflow-x:auto}#plan{display:block;width:100%;min-width:860px;height:auto;font-family:Figtree,system-ui,sans-serif}
+.room{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) minmax(0,1.5fr);gap:8px 36px;padding:26px 0;border-top:1px solid var(--line)}
+.room h4{margin:0 0 4px;font:600 15px Figtree,sans-serif;color:var(--soft)}.room ul{margin:0;padding-left:1.1em}.room li{margin-bottom:6px}
+.sw{display:flex;margin-top:14px;max-width:230px}.sw i{flex:1;height:44px;border-block:1px solid var(--line)}.sw i:first-child{border-radius:6px 0 0 6px;border-left:1px solid var(--line)}.sw i:last-child{border-radius:0 6px 6px 0;border-right:1px solid var(--line)}
+.cn{font-size:14px;color:var(--soft);margin-top:6px}
+.warn{background:light-dark(#8f2c12,#5a1d0d);color:#fff4ea}.warn p{color:#ffe2d2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:20px}.two p{margin:6px 0 0}
+.warn h3{color:#fff}
+ol{margin:16px 0 0;padding-left:1.4em;max-width:76ch}ol li{margin-bottom:12px;padding-left:4px}
+.pan{background:var(--panel)}
+.sws{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.sws li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.sws i{height:52px;border-radius:6px;border:1px solid var(--line)}.sws b,.sws span{display:block}.sws span{color:var(--soft);font-size:15px;line-height:1.4}.sws.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 40px;margin-bottom:40px}.sws.tiles li{grid-template-columns:112px minmax(0,1fr)}.sws.tiles i{height:84px}#colours h3{margin-top:24px}.kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:40px;margin-top:20px}.kc figure{margin:0}.kc img{display:block;width:100%;height:auto;border-radius:8px}.kc h4{font:600 19px Outfit,system-ui,sans-serif;margin:14px 0 0}.kc button{margin-top:16px}#left{margin-top:32px}.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 48px;margin-top:20px}.tl h3{margin-bottom:6px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px 0 9px 10px;text-align:right;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}th:first-child{text-align:left;padding-left:0}thead th{color:var(--soft);font-size:14px}.sum th,.sum td{font-weight:600;border-bottom:0}#doc{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}#doc:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.room{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}#stage{height:56vh}}
+@media(max-width:600px){#stage{height:54vh;min-height:360px}.opts div{width:100%}}
+</style></head><body><a href="../home/" style="display:block;padding:12px max(4vw,16px);font:600 16px Figtree,system-ui,sans-serif;color:inherit">← All our pages</a>
+<header class="band top"><div class="in">
+<div class="head"><div><h1>Our house plan</h1><p>Pick a room, step inside, and tap any cupboard or drawer to open it.</p></div>
+<div class="row big" role="group" aria-label="Which version"><button id="s-now" data-s="now">Now</button><button id="s-new" data-s="new">New</button></div></div>
+<div id="rooms" class="row" role="group" aria-label="Rooms"></div>
+<div id="stage"><div id="msg" role="status">Loading the 3D house</div><div class="zm"><button id="zi" aria-label="Closer">+</button><button id="zo" aria-label="Further away">−</button></div></div>
+<div id="views" class="row" role="group" aria-label="Where to stand"></div>
+<p id="cap" aria-live="polite"></p>
+<div id="store" hidden><div class="row"><button id="oa">Open everything</button><button id="ca">Close everything</button></div><div id="parts" role="group" aria-label="Open one thing"></div></div>
+<div class="opts"><div role="group" aria-label="Light"><span>Light</span><button id="l-night" data-l="night">Evening</button><button id="l-day" data-l="day">Day</button></div>
+<div role="group" aria-label="Kitchen look"><span>Kitchen</span><button id="k-warm" data-k="warm">Greige and oak</button><button id="k-sage" data-k="sage">Green and oak</button><button id="k-char" data-k="char">Charcoal</button><button id="k-must" data-k="must">Grey and mustard</button></div></div>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>Floor plan</h2>
+<p id="pcap"></p>
+<div class="row" style="margin-bottom:14px"><button id="mbtn" aria-pressed="false">Show my measurements</button></div>
+<div class="scroll"><svg id="plan" viewBox="-40 -110 1140 1290" role="img" aria-label="Floor plan of the flat seen from above"></svg></div>
+<p class="note">On a phone, swipe the plan sideways. The walls still follow the old flat plan. The main door, small window and sofas now use your tape sizes.</p>
+<div id="left"><h3>Measure these again</h3><ol>
+<li><b>H2 and H4, hall and entrance length.</b> You wrote 141 and 118. Together they match the plan, but they put the kitchen corner about 25 inches nearer the window than the plan does. Where did the tape stop?</li>
+<li><b>K2, kitchen depth.</b> Only a "7" is written.</li>
+<li><b>K3, the wall to remove.</b> 27 looks like the door only. Measure the whole wall, door included.</li>
+<li><b>K1, kitchen width.</b> Still blank.</li>
+<li><b>P2 and P4, parents' room.</b> The length in inches, and the big window width.</li>
+<li><b>S1 and S2, Daddy's office.</b> Both say 110. The plan shows about 117 by 121. Was it wall to wall, or up to the cupboard?</li>
+<li><b>D1, passage.</b> 32 may be a door. The plan shows about 41.</li>
+<li><b>Old cupboard in Harit's room.</b> Width, depth and height.</li>
+<li><b>Fridge and washing machine.</b> Width, depth and height.</li>
+<li><b>Main door.</b> Which side the hinges are on, and whether it opens inwards.</li></ol>
+</div>
+</div></section>
+
+<section class="band pan"><div class="in" id="colours"><h2>Colours to buy</h2>
+<p>Take these to the shop as a guide. A phone screen shifts colours, so choose from real samples in daylight and in your evening light.</p>
+<h3>Tiles</h3><ul class="sws tiles"><li><i style="background:#e4dacd"></i><div><b>Light ivory, matte</b><span>Floor and skirting in the hall, kitchen and rooms, 2 x 4 ft</span></div></li><li><i style="background:#d4c5b0"></i><div><b>Light sand, matte</b><span>Parents' and common washroom walls, 2 x 4 ft. Same colour on the floor, anti-skid, 2 x 2 ft</span></div></li><li><i style="background:#968a7d"></i><div><b>Stone grey, matte</b><span>Harit's washroom walls, 2 x 4 ft. Same colour on the floor, anti-skid, 2 x 2 ft</span></div></li><li><i style="background:#55524f"></i><div><b>Dark grey granite</b><span>Gallery wet sink platform</span></div></li></ul>
+<h3>Kitchen platform with each cabinet colour</h3><p>The pictures show warm evening light, so everything looks darker and more yellow than the colour samples.</p><div class="kc"><figure><img src="shots/platform-warm.jpg" width="980" height="800" loading="lazy" alt="1. Greige and oak (suggested) kitchen: warm white platform"><figcaption><h4>1. Greige and oak (suggested)</h4><ul class="sws"><li><i style="background:#f1ebe0"></i><div><b>Warm white</b><span>Platform and wall behind it</span></div></li><li><i style="background:#cbbca8"></i><div><b>Greige</b><span>Cabinets</span></div></li><li><i style="background:#a9774a"></i><div><b>Oak</b><span>Open shelves and island front</span></div></li></ul><button data-k="warm" data-go="kitchen">See it in 3D</button></figcaption></figure><figure><img src="shots/platform-sage.jpg" width="980" height="800" loading="lazy" alt="2. Green and oak kitchen: warm white platform"><figcaption><h4>2. Green and oak</h4><ul class="sws"><li><i style="background:#f1ebe0"></i><div><b>Warm white</b><span>Platform and wall behind it</span></div></li><li><i style="background:#55655a"></i><div><b>Muted green</b><span>Cabinets</span></div></li><li><i style="background:#a9774a"></i><div><b>Oak</b><span>Open shelves and island front</span></div></li></ul><button data-k="sage" data-go="kitchen">See it in 3D</button></figcaption></figure><figure><img src="shots/platform-char.jpg" width="980" height="800" loading="lazy" alt="3. Charcoal kitchen: black platform"><figcaption><h4>3. Charcoal</h4><ul class="sws"><li><i style="background:#2b2927"></i><div><b>Black, thin veins</b><span>Platform</span></div></li><li><i style="background:#cbbcaa"></i><div><b>Beige stone</b><span>Wall behind it</span></div></li><li><i style="background:#4e4c4a"></i><div><b>Charcoal</b><span>Cabinets</span></div></li></ul><button data-k="char" data-go="kitchen">See it in 3D</button></figcaption></figure><figure><img src="shots/platform-must.jpg" width="980" height="800" loading="lazy" alt="4. Grey and mustard kitchen: warm white platform"><figcaption><h4>4. Grey and mustard</h4><ul class="sws"><li><i style="background:#f1ebe0"></i><div><b>Warm white</b><span>Platform and wall behind it</span></div></li><li><i style="background:#857d74"></i><div><b>Warm grey</b><span>Lower cabinets</span></div></li><li><i style="background:#cf9a1e"></i><div><b>Mustard</b><span>Upper cabinets</span></div></li></ul><button data-k="must" data-go="kitchen">See it in 3D</button></figcaption></figure></div></div></section>
+
+<section class="band"><div class="in" id="tiles"><h2>Tiles to buy</h2>
+<p>Approximate. Final numbers come after the open measurements are checked, so do not order from this yet.</p>
+<div class="tl"><div><h3>Hall, kitchen and rooms</h3><p>One matte tile everywhere, 60 x 120 cm (2 x 4 ft). 10% extra for cutting and breakage.</p><table><thead><tr><th scope="col">Where</th><th scope="col">Sq ft</th><th scope="col">Buy sq ft</th><th scope="col">Tiles</th></tr></thead><tbody><tr><th scope="row">Hall, entrance and passage</th><td>331</td><td>364</td><td>48</td></tr><tr><th scope="row">Kitchen</th><td>105</td><td>115</td><td>15</td></tr><tr><th scope="row">Gallery</th><td>37</td><td>41</td><td>6</td></tr><tr><th scope="row">Parents' room</th><td>148</td><td>163</td><td>21</td></tr><tr><th scope="row">Harit's room, with the bed recess</th><td>163</td><td>179</td><td>24</td></tr><tr><th scope="row">Daddy's office</th><td>98</td><td>108</td><td>14</td></tr><tr class="sum"><th scope="row">Total</th><td>882</td><td>970</td><td>128</td></tr></tbody></table></div>
+<div><h3>Bathroom walls, up to the ceiling</h3><p>A different tile, 60 x 120 cm. 15% extra, because small rooms need more cuts.</p><table><thead><tr><th scope="col">Where</th><th scope="col">Sq ft</th><th scope="col">Buy sq ft</th><th scope="col">Tiles</th></tr></thead><tbody><tr><th scope="row">Common washroom</th><td>169</td><td>195</td><td>26</td></tr><tr><th scope="row">Harit's washroom</th><td>187</td><td>215</td><td>28</td></tr><tr><th scope="row">Parents' washroom</th><td>187</td><td>215</td><td>28</td></tr><tr class="sum"><th scope="row">Total</th><td>543</td><td>625</td><td>82</td></tr></tbody></table></div>
+<div><h3>Bathroom floors</h3><p>Anti-skid tile, 60 x 60 cm (2 x 2 ft). 15% extra.</p><table><thead><tr><th scope="col">Where</th><th scope="col">Sq ft</th><th scope="col">Buy sq ft</th><th scope="col">Tiles</th></tr></thead><tbody><tr><th scope="row">Common washroom</th><td>27</td><td>31</td><td>9</td></tr><tr><th scope="row">Harit's washroom</th><td>36</td><td>41</td><td>11</td></tr><tr><th scope="row">Parents' washroom</th><td>36</td><td>41</td><td>11</td></tr><tr class="sum"><th scope="row">Total</th><td>99</td><td>114</td><td>31</td></tr></tbody></table></div></div>
+<p class="note">Uses your tape sizes where they are clear and the old flat plan for the rest. Bathroom walls are taken as 104 inches high, like the hall, with the door and a small window left out. Skirting, 4 inches high and cut from the floor tile, needs about 80 sq ft more, so buy about 1,050 sq ft of the floor tile. The kitchen wall above the platform and the gallery walls are not included.</p>
+</div></section>
+
+<section class="band pan"><div class="in"><h2>The fridge</h2>
+<p>You picked the kitchen. It stands in the corner by the hall, against your parents' room wall, with its door opening towards the platform and a loft above it. The pantry beside it is now a slim 30 cm pull-out, so the gallery door stays clear. Bulk atta, rice and dal stay in the deep drawers by the hob.</p></div></section>
+
+<section class="band"><div class="in"><h2>Room by room</h2><p>What is there today, what changes, and the colours for each room.</p><div id="list"></div></div></section>
+
+<section class="band warn"><div class="in"><h2>Check before any wall is broken</h2>
+<p>Get a structural engineer to visit first, then the society's written permission. Nothing on this page says a wall is safe to remove.</p>
+<div class="two" id="warn"></div></div></section>
+
+<section class="band"><div class="in"><h2>Order of work</h2><ol>
+<li><b>Measure and approve.</b> Tape sizes, engineer's visit, society permission.</li>
+<li><b>Make safe.</b> Repair the washroom ceiling and the leaks behind the damp walls.</li>
+<li><b>Break and build.</b> Kitchen walls, gallery wall, hall window opening, support beams if the engineer asks for them.</li>
+<li><b>Hidden lines.</b> Waterproofing, water, drains, gas, wiring, AC pipes, LAN. Test the washrooms with standing water before tiling.</li>
+<li><b>Surfaces.</b> Tiles, platforms, POP ceiling, first coat of paint.</li>
+<li><b>Fit-out.</b> Kitchen shutters, TV unit, crockery showcase, window seat, wardrobe polish, then lights and final paint.</li></ol></div></section>
+
+<section class="band pan"><div class="in"><h2>Questions for the family</h2><ol id="qs"></ol></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),S={s:'new',k:'warm',t:'b',r:'house',l:'night',v:-1,m:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('house-v2')||'{}'));S.m=false;S.v=-1}catch(e){}
+const MEAS=[{"g": "Hall", "i": [["H1", "Hall width, window wall to bedroom wall", 0, 7.35, 5.31, 7.35, "214"], ["H2", "Hall length, sofa-window wall to kitchen wall", 3.3, 4.24, 3.3, 8.46, "141?"], ["H3", "Entrance width, outside wall to showcase wall", 0, 10.2, 2.8, 10.2, "111"], ["H4", "Entrance length, main door wall to the kitchen corner", 2.1, 8.46, 2.1, 10.8, "118?"], ["H5", "Sofa-window wall, left corner to the washroom wall (the part that can become window)", 0, 4.0, 2.45, 4.0, "98"], ["H6", "Old TV and dining wall, bedroom door frame to the kitchen wall", 5.0, 5.9, 5.0, 8.46, "95"]]}, {"g": "Kitchen and gallery", "i": [["K1", "Kitchen width, showcase wall to gallery wall", 2.8, 9.75, 6.95, 9.75, ""], ["K2", "Kitchen depth, hall wall to hob wall", 4.6, 8.46, 4.6, 10.8, "7?"], ["K3", "Wall to remove between hall and kitchen", 2.8, 8.25, 5.31, 8.25, "27?"], ["K4", "Gallery width, gallery wall to outside mesh", 6.95, 9.75, 8.3, 9.75, "54"], ["K5", "Gallery length", 7.5, 8.55, 7.5, 10.8, "99"]]}, {"g": "Parents' room", "i": [["P1", "Room width, door wall to washroom wall", 5.35, 6.2, 8.52, 6.2, "127"], ["P2", "Room length, wardrobe wall to bed wall", 7.5, 4.24, 7.5, 8.55, ""], ["P3", "Wardrobe wall, full length", 5.35, 5.05, 8.52, 5.05, "127"], ["P4", "Big window width", 8.75, 6.35, 8.75, 8.0, ""]]}, {"g": "Daddy's office", "i": [["S1", "Room width", 2.35, 1.9, 5.31, 1.9, "110?"], ["S2", "Room length", 3.3, 0, 3.3, 3.07, "110?"]]}, {"g": "Washrooms and passage", "i": [["A1", "Common washroom, long side", 2.35, 3.85, 4.26, 3.85, "81"], ["A2", "Common washroom, short side", 2.9, 3.07, 2.9, 4.24, "48"], ["B1", "Harit's washroom, long side", 8.52, 2.95, 10.45, 2.95, "72"], ["B2", "Harit's washroom, short side", 9.5, 1.85, 9.5, 3.85, "72"], ["C1", "Parents' washroom, long side", 8.52, 4.9, 10.45, 4.9, "72"], ["C2", "Parents' washroom, short side", 9.5, 3.85, 9.5, 5.7, "72"], ["D1", "Passage width", 4.26, 3.5, 5.31, 3.5, "32?"]]}];
+const LOOK={sage:{n:'Green and oak',sh:'#5f6f62',wd:'#9a6a40',top:'#f4f0e9'},warm:{n:'Warm greige',sh:'#cdbfad',wd:'#95633a',top:'#f4f0e9'},char:{n:'Charcoal',sh:'#5b5855',wd:'#3d3a37',top:'#242220'},must:{n:'Grey and mustard',sh:'#8b837a',wd:'#dba51f',top:'#f4f0e9'}};
+const CUT='#d9532f',TEAK='#b5702f',SOFA='#c3ab94',WALNUT='#5d3d29',GREIGE='#d8ccbc',WHITE='#f3eee6',STEEL='#8d8f91',BLACK='#2a2725',LED='#ffc86e';
+const ROOMS=[
+{id:'house',n:'Whole house',c:[5.2,6.1],d:18.4},
+{id:'hall',n:'Hall',c:[2.6,7.1],d:7.6,f:'#e4dacd',
+ now:['Sofa under a half-width window, with a storage box in the corner beside it','Dark showcase beside the main door','Shoe cabinet under the small window','Dining table below the wall-mounted TV','Fridge standing in the hall'],
+ nw:['The whole wall behind the sofa becomes window, about 2.4 m wide, floor to almost ceiling','At the window: one small round table with two chairs, a hanging lamp and soft curtains','Dark showcase goes','The 75-inch TV goes on the main door wall, to the right of the door, on a warm slatted panel with floating drawers','Both 3-seat sofas stay where they are. The one by the window faces the TV straight on','A lit crockery showcase with black-framed glass doors on the bedroom-door wall','Shoe rack moves outside the front door. Inside, a short bench with two tilt-out racks under the small window','One light ivory matte tile, 60 x 120 cm, the same in the hall, kitchen and rooms','Dining table goes. Same sofas, with a rug and a small round table'],
+ col:[['#efe6da','warm white walls'],[GREIGE,'greige panel'],[WALNUT,'walnut slats'],[SOFA,'your sofas'],[BLACK,'black trim']]},
+{id:'kitchen',n:'Kitchen',c:[5.5,9.6],d:6.6,f:'#e4dacd',
+ now:['Closed room with one door','Green tiles, dark shutters, black platform','Air fryer and mixer on loose tables','Water matkas on a platform against the gallery wall','Separate gallery used for washing up and drying'],
+ nw:['Fully open to the hall. No partition and no sliding shutters','Island with two stools, slatted front, marble-look top and drawers on the kitchen side','Right side for appliances: built-in oven, air fryer on a slide-out shelf, then mixer and kettle on the platform, each with its own socket','Beside the hob: masala pull-out on one side, oil bottles on the other, masala shelf above','Drawers for spoons, kadhai, pots, thalis, katoris, dabbas, atta and dal','Storage up to the ceiling all along the wall, with lift-up doors','Wall to the gallery stays, with its door and window. The kitchen sink sits by that window','Gallery: deep wet sink for the helper, washing machine and the matka stand','Fridge in the corner by the hall, facing the platform, with a loft above. Beside it a slim pull-out pantry, so the gallery door stays clear','A strong chimney matters, because the kitchen is open to the hall'],
+ col:[['#cdbfad','greige shutters'],['#f4f0e9','white marble-look top'],['#95633a','oak slats'],['#e9e2d8','light floor'],[BLACK,'black tap and trim']]},
+{id:'parents',n:"Parents' room",c:[6.95,6.4],d:6.4,f:'#e4dacd',
+ now:['Harit uses it today: posters, study table, large bed','Honey-coloured wooden wardrobes with lofts','One cupboard section is open shelves and a mirror','Damp, peeling wall near the washroom door'],
+ nw:['Bright and warm, not grey, with the same ivory floor tile as the hall','Smaller bed, about 5 ft wide, with a side table on each side','Study table and posters go','Wardrobes stay and get polished. The open section gets matching doors','Window and AC stay where they are. Aim the AC flaps away from the bed head','New ceiling with hidden warm light, reading lights by the bed, a low night light on the way to the washroom'],
+ col:[['#f5ead8','ivory walls'],[TEAK,'polished wood'],['#e0c9a6','sand curtains'],['#b9694a','terracotta cushions'],['#fff6e6','warm light']]},
+{id:'harit',n:"Harit's room",c:[6.95,2.1],d:6.2,f:'#e4dacd',
+ now:['Bed, old window AC, washing machine, steel cupboard','Damp walls near the washroom and entry'],
+ nw:['Grey night studio, as decided, with the same ivory floor tile as the hall','Drawn here as Plan 1: desk by the washroom, full wardrobe on the left wall, mirror and gear column','The old cupboard beside the window comes out. The bed slides 56 cm (22 in) into its recess, so there is more room in front of the washroom door','Washing machine leaves for the gallery'],
+ col:[['#cfcdca','light grey walls'],['#5d5c5a','dark grey wall'],['#262625','charcoal units'],['#7a5236','walnut'],['#e4dacd','ivory floor']]},
+{id:'wash',n:'Washrooms',c:[9.3,3.8],d:5.6,f:'#d9cfc1',
+ now:['Three washrooms with old tiles and pipes on the outside of the walls','Cracked tiles, open holes around pipes, peeling ceilings'],
+ nw:['New layout: as you walk in, basin on the right, open shower straight ahead, toilet on the left wall','Harit\'s washroom: the toilet takes the basin\'s old place. Parents\' washroom: the basin goes in the far right corner','No glass and no separation. One open floor with the right slope and a long drain, so it dries fast','New leak-proofing, pipes hidden in the wall, new tiles and fittings','A drawer under the basin, a lit mirror and one ledge by the shower. Nothing extra','Wall tiles up to the ceiling: light sand for the parents and the common washroom, stone grey for Harit','Matte anti-skid floor, and a grab bar for the parents'],
+ col:[['#dccfbd','sand tile'],['#a3968a','stone tile'],[WALNUT,'walnut drawer'],['#ffffff','white fittings'],[BLACK,'black shower']]},
+{id:'store',n:"Daddy's office",c:[3.85,1.6],d:5.4,f:'#e4dacd',
+ now:['Wooden wardrobes, box bed, barred window','Used for storage and drying clothes'],
+ nw:['Desk under the window, for daylight while working','The same ivory floor tile as the hall','Sofa-cum-bed on the left wall. Pull the base out and it sleeps two guests','His wooden cupboard stays, polished, for files and a locker','Low cupboard for the printer and papers','Warm ceiling light for evenings and a focused lamp on the desk'],
+ col:[['#e6dccb','warm off-white'],[TEAK,'polished wood'],[WALNUT,'walnut desk'],[SOFA,'sofa-cum-bed'],['#b5653f','terracotta']]}];
+const FL=[['hall',0,5.31,4.24,8.46],['hall',0,2.8,8.46,10.8],['hall',4.26,5.31,3.07,4.24],['kitchen',2.8,6.95,8.46,10.8],['kitchen',6.95,8.3,8.55,10.8],['parents',5.31,8.52,4.24,8.5],['harit',5.31,8.52,0,4.24],['harit',6.95,8.52,-.56,0],['wash',8.52,10.45,1.85,3.85],['wash',8.52,10.45,3.85,5.7],['wash',2.35,4.26,3.07,4.24],['store',2.35,5.31,0,3.07]];
+const CAP={house:['Today. Everything in red goes or moves.','The new layout from above, with the roof lifted off. Drag to turn it.'],hall:['The red pieces go: showcase, shoe cabinet, dining table, corner storage. The fridge moves.','Both 3-seat sofas where they were. The TV is on the main door wall, right of the door, facing the window sofa. Table and two chairs at the full window.'],kitchen:['The red walls and platform go, if the engineer agrees.','Open to the hall, with the island. The gallery wall stays. Fridge in the corner by the hall, with a slim pull-out pantry beside it.'],parents:['Table and posters go. The wardrobes stay.','Bright and warm, with polished wardrobes and a 5 ft bed. No chair.'],harit:['The washing machine and old furniture go. The cupboard sits in a 56 cm recess.','Plan 1, with the bed pushed 56 cm into the old cupboard recess.'],wash:['Two of the three washrooms, on the right side of the flat.','Walk in: basin on your right, open shower straight ahead, toilet on the left. No separation.'],store:['Storage today.','Desk under the window and a sofa-cum-bed for guests.']};
+
+// walls: x0,z0,x1,z1,type (w wall, d door, g window, f full-height window), flag
+function walls(){const n=S.s==='new',a=[
+[0,4.24,0,8.23,'w'],[0,8.23,0,9.45,'g'],[0,9.45,0,10.8,'w'],[0,10.8,.1,10.8,'w'],[.1,10.8,.91,10.8,'d'],[.91,10.8,8.3,10.8,'w'],
+[2.8,8.46,2.8,10.8,'w'],[5.31,0,5.31,3.2,'w'],[5.31,3.2,5.31,4.05,'d'],[5.31,4.05,5.31,4.85,'w'],[5.31,4.85,5.31,5.85,'d'],[5.31,5.85,5.31,8.5,'w'],
+[5.31,0,5.45,0,'w'],[5.45,0,6.95,0,'g'],[6.95,-.56,6.95,0,'w'],[6.95,-.56,8.52,-.56,'w'],[8.52,-.56,8.52,.6,'w'],[8.52,.6,8.52,1.1,'g'],[8.52,1.1,8.52,2.16,'w'],[8.52,2.16,8.52,2.74,'d'],[8.52,2.74,8.52,4.85,'w'],[8.52,4.85,8.52,5.6,'d'],[8.52,5.6,8.52,6.35,'w'],[8.52,6.35,8.52,8,'g'],[8.52,8,8.52,8.5,'w'],
+[5.31,4.24,8.52,4.24,'w'],[5.31,8.5,7,8.5,'w'],[7,8.5,8.4,8.5,'g'],[8.4,8.5,8.52,8.5,'w'],
+[2.35,0,2.35,1.6,'w'],[2.35,1.6,2.35,2.35,'g'],[2.35,2.35,2.35,4.24,'w'],[2.35,0,3.86,0,'w'],[3.86,0,5.2,0,'g'],[5.2,0,5.31,0,'w'],[2.35,3.07,4.35,3.07,'w'],[4.35,3.07,5.25,3.07,'d'],
+[4.26,3.07,4.26,3.3,'w'],[4.26,3.3,4.26,4.1,'d'],[4.26,4.1,4.26,4.24,'w'],
+[8.52,1.85,10.45,1.85,'w'],[10.45,1.85,10.45,5.7,'w'],[8.52,3.85,10.45,3.85,'w'],[8.52,5.7,10.45,5.7,'w']];
+if(n)a.push([0,4.24,2.4,4.24,'f'],[2.4,4.24,4.26,4.24,'w'],[8.3,8.5,8.3,10.8,'g'],[6.95,8.5,6.95,8.7,'w'],[6.95,8.7,6.95,9.35,'d'],[6.95,9.35,6.95,9.9,'w'],[6.95,9.9,6.95,10.7,'g'],[6.95,10.7,6.95,10.8,'w']);
+else a.push([0,4.24,.05,4.24,'w'],[.05,4.24,2.07,4.24,'g'],[2.07,4.24,4.26,4.24,'w'],[2.8,8.46,3.1,8.46,'w','x'],[3.1,8.46,3.9,8.46,'d','x'],[3.9,8.46,5.31,8.46,'w','x'],[6.95,8.5,6.95,8.7,'w','x'],[6.95,8.7,6.95,9.35,'d','x'],[6.95,9.35,6.95,9.9,'w','x'],[6.95,9.9,6.95,10.7,'g','x'],[8.3,8.5,8.3,10.8,'g']);
+return a}
+
+// items: label,x0,x1,z0,z1,y0,y1,colour,flag (x removed, h hide label)
+function items(){const n=S.s==='new',L=LOOK[S.k],a=[],p=(...q)=>a.push(q);
+const sofa=(l,x0,x1,z0,z1,back)=>{p(l,x0,x1,z0,z1,.08,.42,SOFA);const t=.2;({n:()=>p('',x0,x1,z0,z0+t,.42,.8,SOFA),w:()=>p('',x0,x0+t,z0,z1,.42,.8,SOFA)})[back]();back==='n'?(p('',x0,x0+.16,z0+t,z1,.42,.6,SOFA),p('',x1-.16,x1,z0+t,z1,.42,.6,SOFA)):(p('',x0+t,x1,z0,z0+.16,.42,.6,SOFA),p('',x0+t,x1,z1-.16,z1,.42,.6,SOFA))};
+const bed=(l,x0,x1,z0,z1,hd,cv,fl)=>{p(l,x0,x1,z0,z1,.05,.48,cv,fl);p('',x0+.03,x1-.03,hd==='n'?z0+.1:z0+.75,hd==='n'?z1-.75:z1-.1,.48,.53,'#f4eee4',fl);const m=(x0+x1)/2,a0=hd==='n'?z0+.12:z1-.5;p('',x0+.1,m-.06,a0,a0+.36,.53,.64,'#fffaf2',fl);p('',m+.06,x1-.1,a0,a0+.36,.53,.64,'#fffaf2',fl);p('',x0,x1,hd==='n'?z0:z1-.07,hd==='n'?z0+.07:z1,.05,1,fl?CUT:hd==='n'&&n?'#262625':TEAK,fl)};
+const wc=(x,z,s)=>{p('',x,x+.38,z,z+.55,n?.15:0,.42,'#ffffff');p('',x,x+.38,s>0?z-.02:z+.45,s>0?z+.12:z+.57,.42,.85,n?'#e8ded1':'#ffffff')};
+// store room, same in both
+if(n){p('Files',2.43,3.75,.07,.66,0,1.5,TEAK);p('Desk',3.85,5.24,.07,.68,.7,.76,'#8a6244');p('',4.2,4.7,.75,1.22,0,.9,'#5b5956');p('Low cupboard',4.97,5.25,1.35,2.45,0,.78,WALNUT);p('Sofa-cum-bed',2.45,3.27,1.03,2.98,0,.8,SOFA)}
+else{p('Wardrobe',2.42,3.75,.07,.62,0,1.5,TEAK);bed('Box bed',3.95,5.22,.75,2.65,'n',TEAK)}
+// washrooms
+if(n){const B=(z0,z1,bx,tx,sz,tile,wood)=>{p('Shower',10.15,10.39,sz-.4,sz+.4,0,.3,tile);p('Basin',bx,bx+.62,z1-.48,z1-.06,.4,.85,wood);p('',bx-.01,bx+.63,z1-.48,z1-.06,.85,.9,'#efe7da');wc(tx,z0+.06,1)};
+B(1.85,3.85,9.0,9.64,2.85,'#8f8378',WALNUT);B(3.85,5.7,9.62,9.1,4.55,'#d4c5b0','#b98a5c')}
+else{for(const z0 of[1.85,3.85])p('',9.47,9.92,z0+.06,z0+.46,.65,.85,'#ffffff');wc(9.1,3.2,-1);wc(9.1,5.05,-1)}
+p('',2.45,3,3.13,3.5,n?.4:.65,.88,n?'#b98a5c':'#ffffff');wc(2.5,3.62,-1);
+// hall
+if(n){
+p('Table, 2 chairs',.88,1.56,4.46,5.14,0,.74,'#efe6d9');p('',.4,.84,4.6,5.04,0,.8,SOFA);p('',1.6,2.04,4.6,5.04,0,.8,SOFA);
+sofa('Sofa',.38,2.54,5.42,6.13,'n');sofa('Sofa',.1,.81,6.34,8.5,'w');p('Table',1.35,2.15,6.7,7.5,.3,.36,WALNUT);
+p('Shoe bench',.07,.42,8.6,9.72,0,.42,WALNUT);p('',.08,.42,8.61,9.71,.42,.48,'#e6d3b8');
+p('Shoe rack outside',1.15,2.2,10.95,11.25,0,.9,'#a98565');
+p('75 in TV',1.03,2.75,10.38,10.74,.25,.5,GREIGE);p('',1.06,2.72,10.64,10.7,.62,1.48,BLACK);
+p('Crockery showcase',4.9,5.25,5.95,7.3,0,1.5,WALNUT);
+// kitchen
+p('Island',3.83,5.25,7.98,8.62,0,.95,L.top);for(const x of[4.07,4.65])p('',x-.2,x+.2,7.52,7.92,.6,.95,'#eadfce');
+p('Mixer',2.86,3.46,9.94,10.74,0,.9,L.top);p('Oven, air fryer',2.86,3.46,9.3,9.92,0,1.5,L.sh);p('',3.46,6.92,10.16,10.74,0,.9,L.top);p('Hob',4.12,4.92,10.24,10.7,.9,.93,'#6b6764');p('Sink',6.26,6.86,10.24,10.64,.9,.92,STEEL);
+p('',7.0,8.24,10.16,10.74,0,.9,L.top);p('Wet sink',7.2,8.02,10.24,10.64,.9,.92,STEEL);
+p('Washing machine',7.6,8.24,9.46,10.12,0,.9,'#c9cbcd');p('Fridge',5.45,6.18,8.57,9.22,0,1.7,STEEL);p('Pantry',6.22,6.52,8.57,9.17,0,1.5,L.sh);p('Matka',7.02,7.42,9.55,10.05,0,.8,'#c98b66');
+// parents
+p('Wardrobe, polished',5.38,8.45,4.31,4.88,0,1.5,TEAK);for(let i=1;i<6;i++)p('',5.38+i*.512-.008,5.38+i*.512+.008,4.88,4.89,.05,1.48,'#7c4719');
+bed('Bed 5 ft',5.95,7.47,6.45,8.43,'s','#c98f5a');p('',5.5,5.9,8,8.42,0,.5,TEAK);p('',7.52,7.92,8,8.42,0,.5,TEAK);p('',5.62,5.78,8.13,8.29,.5,.8,LED);p('',7.64,7.8,8.13,8.29,.5,.8,LED);p('',5.7,7.75,6.0,7.7,0,.015,'#d9b48a');
+// harit plan 1
+p('Wardrobe',5.38,5.98,.07,2.95,0,1.5,'#262625');bed('Bed',7.03,8.45,-.49,1.49,'n','#3a3937');p('Desk',6.8,8.45,3.6,4.18,.7,.76,'#7a5236');p('',7.88,8.45,2.85,3.6,.7,.76,'#7a5236');p('',7.95,8.45,2.9,3.55,0,.7,'#262625');p('',6.82,7.2,3.65,4.15,0,.7,'#262625');p('',7.3,7.9,4.0,4.05,.85,1.2,BLACK);p('',7.35,7.75,3.15,3.5,.42,.5,'#5d5c5a');p('Gear',6.22,6.77,3.68,4.18,0,1.5,'#3a3a3a');p('',6.27,6.72,3.66,3.68,.1,1.45,'#b9c4c8');
+}else{
+p('Corner storage',.08,.6,4.31,5.2,0,.55,CUT,'x');sofa('Sofa',.67,2.2,4.45,5.25,'n');sofa('Sofa',.1,.9,5.65,7.1,'w');p('Table',1.45,2,6,7,.3,.36,'#e8e2d8');
+p('Fridge',3.2,3.85,4.31,4.95,0,1.5,CUT,'x');p('Shoe cabinet',.08,.45,7.95,9.45,0,.55,CUT,'x');p('Showcase',2.35,2.74,8.7,10.3,0,1.5,CUT,'x');
+p('Dining table',4.15,5.2,6.4,7.75,.7,.76,CUT,'x');for(const z of[6.5,7.2])p('',3.75,4.1,z,z+.4,.4,.46,'#7d4a33');p('',5.2,5.25,6.35,7.6,1,1.5,BLACK);
+p('Platform and hob',2.86,6.25,10.2,10.74,0,.85,'#37493f');p('Sink',6.25,6.88,10.2,10.74,0,.85,'#37493f');p('',4.6,5.35,10.28,10.65,.85,.9,STEEL);p('Air fryer table',2.86,3.45,9,10.1,0,.75,CUT,'x');
+p('Matka platform',6.35,6.88,9.4,10.18,0,.75,CUT,'x');p('',6.45,6.8,9.5,9.8,.75,1.15,'#a8674a');p('Cupboard',5.5,6.7,8.58,9.05,0,1.5,'#4b6353');p('Wash-up floor',7.1,8.2,9.6,10.7,0,.02,'#bdb5a8');
+p('Wardrobe',5.38,8.45,4.31,4.88,0,1.5,TEAK);bed('Bed',5.4,7.15,6.5,8.43,'s','#8fa3b5');p('Study table',7.75,8.43,6.4,7.4,0,.75,CUT,'x');p('',5.34,5.37,6.3,7.9,.7,1.4,CUT,'x');
+p('Cupboard in the recess',7.0,8.45,-.5,.05,0,1.5,CUT,'x');bed('Bed',5.42,7.3,1,3,'n','#d8c79a');p('Washing machine',7.85,8.44,1.5,2.1,0,.95,CUT,'x');p('Steel cupboard',6.1,7,3.68,4.18,0,1.5,CUT,'x');p('Cabinet',7.5,8.44,3.65,4.18,0,.75,CUT,'x');
+}
+return a.filter(q=>q[2]>q[1])}
+
+// ---- text
+const li=x=>`<li>${x}</li>`;
+$('#list').innerHTML=ROOMS.slice(1).map(r=>`<article class="room" id="r-${r.id}"><div><h3>${r.n}</h3><div class="sw">${r.col.map(c=>`<i style="background:${c[0]}"></i>`).join('')}</div><p class="cn">${r.col.map(c=>c[1]).join(', ')}</p></div><div><h4>Now</h4><ul>${r.now.map(li).join('')}</ul></div><div><h4>New</h4><ul>${r.nw.map(li).join('')}</ul></div></article>`).join('');
+$('#warn').innerHTML=[['Washroom ceiling, urgent','In the pink-tiled washroom the ceiling has broken away and the steel inside shows rust. Keep people from standing under it and have it inspected now, before the renovation.'],
+['Hall and kitchen wall','It may carry load or hide a column at its end. If a beam has to stay, it can be boxed in and lit, as in two of your kitchen pictures.'],
+['Kitchen and gallery wall','It holds the sink window and water lines. The gallery floor may be lower, and a gallery slab is often weaker than a room slab, so ask before adding a platform and washing machine.'],
+['Gas water heater in the gallery','The photos seem to show one, with a gas hose. Once the gallery is part of the kitchen it must have a flue to outside air, or move out or change to electric. Ask the gas company to move the line.'],
+['Full window behind the sofa','It changes the outside of the building, so the society must agree. Use toughened laminated glass, and keep a grille or guard rail because the seat is low.'],
+["Parents' second window",'On the plan it seems to open towards the gallery. If so, keep that end of the kitchen well ventilated and put the noisy washing machine away from it.']].map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+$('#qs').innerHTML=["<b>Kitchen colour:</b> greige and oak, green and oak, charcoal, or grey and mustard?","<b>Washing machine:</b> front loading or top loading? A top loader needs free space above it.","<b>Daddy's office:</b> keep his wooden cupboard, or make a new one to match the desk?","<b>Harit's room:</b> Plan 1 or Plan 2?","<b>Washrooms:</b> which one is number 1 and which is number 2? I took Harit's as 1 and the parents' as 2.","<b>Main door:</b> which way does it open, and on which side are the hinges? The TV unit starts right beside the door frame, so the door must not swing over it.","<b>Fridge:</b> its width, depth and height, so the corner unit fits it."].map(li).join('');
+
+// ---- plan
+const esc=t=>t.replace(/&/g,'&amp;').replace(/'/g,'&#39;'),k=100,NS='http://www.w3.org/2000/svg';
+function plan(){let o='';const n=S.s==='new',X=v=>(v*k).toFixed(1);
+for(const f of FL)o+=`<rect x="${X(f[1])}" y="${X(f[3])}" width="${X(f[2]-f[1])}" height="${X(f[4]-f[3])}" fill="${ROOMS.find(r=>r.id===f[0]).f}"/>`;
+const it=items(),lab=[];
+for(const q of it){const[l,x0,x1,z0,z1,y0,y1,c,fl]=q;if(c===LED||(!l&&y1<.1))continue;o+=fl==='o'?`<rect x="${X(x0)}" y="${X(z0)}" width="${X(x1-x0)}" height="${X(z1-z0)}" rx="3" fill="#fff" fill-opacity="${S.m?.2:.55}" stroke="#1f5f8f" stroke-width="3" stroke-dasharray="8 5" stroke-opacity="${S.m?.3:1}"/>`:`<rect x="${X(x0)}" y="${X(z0)}" width="${X(x1-x0)}" height="${X(z1-z0)}" rx="3" fill="${c==='glass'?'#7fb3c4':c}" fill-opacity="${S.m?.28:fl?.8:.92}" stroke="#2b1f18" stroke-opacity="${S.m?.12:.35}"/>`;if(l)lab.push(q)}
+for(const[x0,z0,x1,z1,t,fl]of walls()){const c=fl?CUT:'#2b1f18',A=`x1="${X(x0)}" y1="${X(z0)}" x2="${X(x1)}" y2="${X(z1)}"`;
+if(t==='w')o+=`<line ${A} stroke="${c}" stroke-width="11" stroke-linecap="square"/>`;
+else if(t==='d')o+=`<line ${A} stroke="${fl?CUT:'#fffaf2'}" stroke-width="9"/><line ${A} stroke="${c}" stroke-width="2" stroke-dasharray="7 6"/>`;
+else o+=`<line ${A} stroke="${c}" stroke-width="11"/><line ${A} stroke="${t==='f'?'#8fd3ea':'#cfe6ee'}" stroke-width="6"/>`}
+if(!S.m)for(const[l,x0,x1,z0,z1,,,c]of lab){const w=(x1-x0)*k,h=(z1-z0)*k,rot=h>w*1.25&&l.length*8>w,L=rot?h:w,ws=l.split(' ');let ls=[l];if(l.length*7.6>L&&ws.length>1){const m=Math.ceil(ws.length/2);ls=[ws.slice(0,m).join(' '),ws.slice(m).join(' ')]}
+const cx=(x0+x1)/2*k,cy=(z0+z1)/2*k;o+=`<text${c==='#ffffff'?' class="opt"':''} transform="translate(${cx} ${cy})${rot?' rotate(-90)':''}" text-anchor="middle" font-size="14" font-weight="600" fill="#1f1611" stroke="#fffaf2" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${ls.map((t,i)=>`<tspan x="0" y="${5+(i-(ls.length-1)/2)*15}">${esc(t)}</tspan>`).join('')}</text>`}
+else for(const g of MEAS)for(const[c,,x0,z0,x1,z1,val]of g.i){const bad=!val||val.endsWith('?'),col=bad?'#b3401c':'#1f5f8f',tx=val?c+': '+val.replace('?',''):c+': ?',bw=tx.length*9.5+14;const h=z0===z1,mx=(x0+x1)/2*k,my=(h?z0:z0+(z1-z0)/4)*k,e=9;o+=`<g stroke="${col}" stroke-width="3"><line x1="${X(x0)}" y1="${X(z0)}" x2="${X(x1)}" y2="${X(z1)}"/>${[[x0,z0],[x1,z1]].map(([a,b])=>h?`<line x1="${a*k}" y1="${b*k-e}" x2="${a*k}" y2="${b*k+e}"/>`:`<line x1="${a*k-e}" y1="${b*k}" x2="${a*k+e}" y2="${b*k}"/>`).join('')}</g><g transform="translate(${mx} ${my})"><rect x="${-bw/2}" y="-14" width="${bw}" height="28" rx="5" fill="${col}"/><text y="6" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">${tx}</text></g>`}
+const nm=[[n?"Daddy's office":"Store room",n?4.2:3.1,n?2.0:2.9],["Harit's room",6.5,n?2.6:3.45],["Parents' room",n?6.95:6.6,5.6],["Hall",3.6,5.8],["Kitchen",n?4.9:4.6,9.62],[n?"":"Gallery",7.6,9.2],["Harit's washroom",9.5,1.62],["Parents' washroom",9.5,5.95],["Common washroom",1.35,3.72],["Main door",.55,11.15]];
+if(!S.m)for(const[t,x,z]of nm)if(t)o+=`<text x="${x*k}" y="${z*k}" text-anchor="middle" font-size="19" font-weight="600" fill="${x>8.6||x<1.4?'var(--ink)':'#1f1611'}">${esc(t)}</text>`;
+$('#plan').innerHTML=o;$('#pcap').textContent=S.m?'Your tape numbers, in inches. Blue is done. Orange is missing or needs a second check.':n?'The new layout.':'Today. Red walls and furniture go or move.'}
+
+// measured kitchen drawings, in cm. Same numbers as scene.js
+function sheet(){const f='font-family="Figtree,system-ui,sans-serif"',R='#b3261e',I='#2b1f18';
+const t=(x,y,s,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" ${o}>${s}</text>`;
+const dimH=(a,b,y,up=1)=>`<g stroke="${R}" stroke-width="1"><line x1="${a}" y1="${y}" x2="${b}" y2="${y}"/><line x1="${a}" y1="${y-5}" x2="${a}" y2="${y+5}"/><line x1="${b}" y1="${y-5}" x2="${b}" y2="${y+5}"/></g>`+t((a+b)/2,up>0?y-4:y+13,Math.round(b-a),`font-size="${b-a<26?9:11}" fill="${R}" font-weight="600"`);
+const dimV=(x,a,b)=>`<g stroke="${R}" stroke-width="1"><line x1="${x}" y1="${a}" x2="${x}" y2="${b}"/><line x1="${x-5}" y1="${a}" x2="${x+5}" y2="${a}"/><line x1="${x-5}" y1="${b}" x2="${x+5}" y2="${b}"/></g><text x="${x+7}" y="${(a+b)/2+4}" font-size="11" fill="${R}" font-weight="600">${Math.round(b-a)}</text>`;
+const C={b:'#e3d7c6',u:'#efe6d9',l:'#e8ddcd',g:'#f3d9a6',d:'#4a4542',s:'#c9ced0',w:'#fff',o:'#a9774a'};
+const rc=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C[c]||c}" stroke="${I}" stroke-width=".8"/>`;
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="8.5" fill="${I}"/>`+t(x,y+3.8,n,'font-size="10.5" fill="#fff" font-weight="600"');
+// elevation: units [x,w,fromFloor,height,colour,number,split]
+function el(id,title,W,units,hs,vs,extra=''){const H=249,y=v=>H-v;let o=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fbf7f0" stroke="${I}" stroke-width="1.4"/>`;for(const[x,w,b,h,c,n,sp]of units){o+=rc(x,y(b+h),w,h,c);if(sp==='v')o+=`<line x1="${x+w/2}" y1="${y(b+h)}" x2="${x+w/2}" y2="${y(b)}" stroke="${I}" stroke-width=".8"/>`;else if(Array.isArray(sp)){let q=b+h;for(const s of sp.slice(0,-1)){q-=s*h;o+=`<line x1="${x}" y1="${y(q)}" x2="${x+w}" y2="${y(q)}" stroke="${I}" stroke-width="1.6"/>`}}if(n)o+=num(x+w/2,y(b+h/2),n)}
+let p=[];hs.forEach((row,i)=>{let x=row[0];for(const w of row.slice(1)){p.push(dimH(x,x+w,i?H+18:-10,i?-1:1));x+=w}});let q=0;for(const v of vs){p.push(dimV(W+12,y(q+v),y(q)));q+=v}
+return`<figure><svg viewBox="-12 -32 ${W+62} ${H+68}" style="max-width:${Math.round((W+62)*1.75)}px" role="img" aria-label="${title}, with sizes in centimetres" ${f}>${o}${extra}${p.join('')}</svg><figcaption>${title}</figcaption></figure>`}
+const V=[90,60,60,39];
+// hob wall as you face it: gallery end on the left, appliance side on the right
+const hob=el('hob','Hob wall, seen from the hall',538,[[0,66,0,86,'w',''],[66,53,10,76,'b',12],[119,87,10,76,'b',11,'v'],[206,53,10,76,'b',10,[.5,.5]],[259,53,10,76,'b',9,[.24,.38,.38]],[312,20,10,76,'o',8],[332,80,10,76,'b',7,[.24,.38,.38]],[412,22,10,76,'o',6],[434,42,10,76,'b',5],[476,62,0,86,'l',''],[0,538,86,4,'w',''],[119,87,160,50,'g',''],[206,63,150,60,'u',4,'v'],[269,63,150,60,'g',3,'v'],[332,80,150,6,'d',''],[352,40,156,54,'d',''],[412,64,150,60,'g',2,'v'],[476,62,150,60,'l',''],[119,87,210,39,'l',''],[206,63,210,39,'l',1],[269,63,210,39,'l',1],[332,80,210,39,'l',1],[412,64,210,39,'l',1],[476,62,210,39,'l','']],[[119,87,63,63,80,64,62],[0,66,53,87,53,53,20,80,22,42,62]],V,
+ `<path d="M22 159v-18h22M163 159v-18h22" fill="none" stroke="${I}" stroke-width="3"/>`+t(33,134,'wet sink','font-size="11"')+t(174,134,'clean sink','font-size="11"')+t(33,196,'washing','font-size="11"')+t(33,209,'machine','font-size="11"')+`<rect x="334" y="156" width="76" height="4" fill="${I}"/>`+t(507,130,'corner','font-size="11"'));
+const app=el('app','Appliance side, on the right as you enter',144,[[0,58,0,90,'l',''],[58,22,10,76,'b',17],[0,80,86,4,'w',''],[35,45,150,60,'u',18],[0,35,150,99,'l',''],[35,45,210,39,'l',1],[82,62,10,40,'b',16],[82,62,50,60,'d',''],[82,62,110,46,'g',''],[82,62,156,54,'u',13,'v'],[82,62,210,39,'l',1]],[[0,80,64],[0,58,22,64]],V,t(113,173,'15 oven','font-size="11" fill="#fff" font-weight="600"')+t(113,118,'14 air fryer','font-size="10.5" font-weight="600"')+`<rect x="12" y="122" width="16" height="34" rx="4" fill="#d19a22" stroke="${I}" stroke-width=".8"/>`+t(40,113,'mixer, kettle','font-size="9.5"'));
+const fr=el('fr','Fridge and pantry wall, opposite the hob',166,[[0,76,4,178,'s',''],[0,76,186,63,'l',1],[80,84,10,200,'b',19,'v'],[80,84,210,39,'l',1]],[[0,76,4,84],[]],[186,63],t(38,150,'fridge','font-size="12"'));
+const isl=el('isl','Island, kitchen side',140,[[0,140,90,5,'w',''],[4,66,10,76,'b',20,[.3,.7]],[70,66,10,76,'b',20,[.3,.7]]],[[0,140],[4,66,66]],[95]).replace('viewBox="-12 -32 202 317"','viewBox="-12 128 202 157"').replace('fill="#fbf7f0"','fill="none" stroke-opacity="0"');
+// top view
+const X=v=>(v-2.8)*100,Z=v=>(v-7.4)*100;const r=(a,b,c,d,k,s='')=>`<rect x="${X(a)}" y="${Z(c)}" width="${(b-a)*100}" height="${(d-c)*100}" fill="${k}" stroke="${I}" stroke-width="1" ${s}/>`;
+let o=`<rect x="0" y="${Z(8.46)}" width="550" height="${(10.8-8.46)*100}" fill="#efe7db"/>`+r(2.86,3.46,9.94,10.74,C.b)+r(2.86,3.46,9.3,9.92,C.d)+r(3.46,8.24,10.16,10.74,C.b)+r(7.6,8.24,9.46,10.16,C.s)+r(5.45,6.17,8.57,9.22,C.s)+r(6.22,7.06,8.57,9.12,C.b)+r(7.11,7.51,8.57,9.04,'#c98b66')+r(3.85,5.25,7.98,8.6,'#fff')+r(4.12,4.92,10.24,10.7,C.d)+r(6.3,6.92,10.23,10.6,C.s)+r(7.2,8.02,10.23,10.6,C.s);
+for(const x of[4.07,4.65])o+=`<circle cx="${X(x)}" cy="${Z(7.74)}" r="18" fill="#efe1cc" stroke="${I}"/>`;
+o+=`<path d="M0 ${Z(8.46)}V${Z(10.8)}H550V${Z(8.5)}M251 ${Z(7.4)}V${Z(8.5)}H550" fill="none" stroke="${I}" stroke-width="9"/><path d="M550 ${Z(8.7)}V${Z(10.6)}" stroke="#8fd3ea" stroke-width="5"/>`;
+for(const[s,x,z,c]of[['island',4.55,8.33],['hob',4.52,10.51,'#fff'],['clean sink',6.61,10.45],['wet sink',7.61,10.45],['fridge',5.81,8.93],['pantry',6.64,8.89],['matka',7.31,8.85],['washing',7.92,9.78],['machine',7.92,9.92],['oven,',3.16,9.58,'#fff'],['air fryer',3.16,9.72,'#fff'],['mixer',3.16,10.15],['2 stools',3.6,7.79]])o+=t(X(x),Z(z),s,`font-size="12" fill="${c||I}" font-weight="500"`);
+o+=dimH(X(3.85),X(5.25),Z(8.6)+16,-1)+dimH(X(2.86),X(8.24),Z(10.8)+16,-1)+dimV(X(5.25)-115,Z(8.6),Z(10.16))+dimV(X(6.35),Z(9.22),Z(10.16))+dimV(X(3.46)+12,Z(9.3),Z(10.16));
+const top=`<figure class="wide"><svg viewBox="-10 -6 575 378" role="img" aria-label="Kitchen from above with sizes in centimetres" ${f}>${o}</svg><figcaption>From above. The walkway numbers are the clear space to walk.</figcaption></figure>`;
+const wide=x=>x.replace('<svg','<div class="scroll"><svg class="big"').replace('</svg>','</svg></div>');$('#sheet').innerHTML=wide(top)+wide(hob)+`<div class="els">${app}${fr}${isl}</div>`;
+$('#key').innerHTML=['Lofts up to the ceiling, for things used rarely','Masala shelf behind glass','Glasses and cups','Snacks, tea and coffee','Corner: cookers','Masala pull-out','Spoons, then kadhai, then pots','Oil and bottle pull-out','Katori, thali plates, dabbas','Atta, rice and dal','Clean sink: bin and water filter','Wet sink: cleaning things','Toaster, sandwich maker, blender','Air fryer on a slide-out shelf','Built-in oven','Baking trays and mixer jars','Chopping boards and trays','Mixer jars and lids','Pantry: grains, jars, packets','Serving dishes and mats'].map(x=>`<li>${x}</li>`).join('')}
+
+// Detailed doll's-house model. Coordinates follow the plan: x from the left wall, z from the top wall down, metres.
+function makeHouse(st,S,hooks){
+const T3=THREE,WH=2.5,PI=Math.PI;
+let R;try{R=new T3.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})}catch(e){return null}
+const phone=matchMedia('(max-width:700px)').matches,lin=c=>new T3.Color(c).convertSRGBToLinear();
+R.physicallyCorrectLights=true;R.outputEncoding=T3.LinearEncoding;R.toneMapping=T3.NoToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFShadowMap;R.shadowMap.autoUpdate=false;R.autoClear=true;
+st.appendChild(R.domElement);R.domElement.setAttribute('role','img');R.domElement.setAttribute('aria-label','3D model of the house. Use the buttons below to change the view and open storage.');
+const scene=new T3.Scene(),cam=new T3.PerspectiveCamera(34,1,.05,90),ctl=new T3.OrbitControls(cam,R.domElement);
+ctl.enableZoom=false;ctl.enablePan=false;ctl.maxPolarAngle=1.45;
+
+// ---------- textures
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+function tex(w,h,fn,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=T3.sRGBEncoding;t.anisotropy=8;return t}
+const shade=(c,k)=>{const q=new T3.Color(c);q.offsetHSL(0,0,k);return '#'+q.getHexString()};
+function grain(g,x,y,w,h,base,k,vert){g.fillStyle=base;g.fillRect(x,y,w,h);const n=vert?w:h;for(let i=0;i<n;i+=1){const a=rnd()*k;g.fillStyle=rnd()>.5?`rgba(40,20,8,${a})`:`rgba(255,225,185,${a*.6})`;if(vert)g.fillRect(x+i,y,1+rnd()*1.5,h);else g.fillRect(x,y+i,w,1+rnd()*1.5)}}
+const wood=(c,k=.16)=>tex(512,512,(g,w,h)=>{grain(g,0,0,w,h,c,k,true);for(let i=0;i<7;i++){g.strokeStyle='rgba(50,25,10,.10)';g.lineWidth=1.5;const x=rnd()*w,q=8+rnd()*18;g.beginPath();g.moveTo(x,0);g.bezierCurveTo(x+q,h*.3,x-q,h*.7,x,h);g.stroke()}},1.6,.5);
+// matte floor tiles, 60 x 120 cm, thin joints, soft marble veins
+const tiles=(c,v,gr)=>tex(1024,1024,(g,w,h)=>{const W=w/2;for(let t=0;t<2;t++){g.save();g.beginPath();g.rect(t*W,0,W,h);g.clip();g.fillStyle=shade(c,(rnd()-.5)*.012);g.fillRect(t*W,0,W,h);for(let i=0;i<260;i++){const q=20+rnd()*110;g.fillStyle=rnd()>.5?`rgba(255,252,246,${rnd()*.06})`:`rgba(120,95,70,${rnd()*.03})`;g.beginPath();g.ellipse(t*W+rnd()*W,rnd()*h,q,q*.35,rnd()*3,0,7);g.fill()}for(let i=0;i<5;i++){g.strokeStyle=v;g.globalAlpha=.08+rnd()*.16;g.lineWidth=.8+rnd()*2;let x=t*W+rnd()*W*.6,y=rnd()*h*.7;g.beginPath();g.moveTo(x,y);for(let k=0;k<9;k++){x+=rnd()*55;y+=20+rnd()*60;g.lineTo(x,y)}g.stroke()}g.restore()}g.globalAlpha=1;g.fillStyle=gr;g.fillRect(0,0,3,h);g.fillRect(W,0,3,h);g.fillRect(0,0,w,3)},1/1.2,1/1.2);
+const stone=(c,n,gr)=>tex(1024,1024,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);for(let i=0;i<900;i++){const r=6+rnd()*70;g.fillStyle=rnd()>.5?`rgba(255,250,240,${rnd()*.05})`:`rgba(70,50,35,${rnd()*.045})`;g.beginPath();g.ellipse(rnd()*w,rnd()*h,r,r*.4,rnd()*3,0,7);g.fill()}if(n){g.fillStyle=gr;for(let i=0;i<n;i++){g.fillRect(i*w/n,0,3,h);g.fillRect(0,i*h/n,w,3)}}},.85,.85);
+const marble=(c,v)=>tex(1024,1024,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);for(let i=0;i<16;i++){g.strokeStyle=v;g.globalAlpha=.12+rnd()*.3;g.lineWidth=.6+rnd()*2.2;let x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);for(let k=0;k<14;k++){x+=40+rnd()*40;y+=(rnd()-.35)*70;g.lineTo(x,y)}g.stroke()}g.globalAlpha=1},.8,.8);
+const cloth=c=>tex(256,256,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){g.fillStyle=rnd()>.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.07)';g.fillRect(rnd()*w,rnd()*h,2,2)}},3,3);
+const fade=tex(8,128,(g,w,h)=>{const q=g.createLinearGradient(0,h,0,0);q.addColorStop(0,'rgb(255,255,255)');q.addColorStop(.25,'rgb(120,120,120)');q.addColorStop(.6,'rgb(28,28,28)');q.addColorStop(1,'rgb(0,0,0)');g.fillStyle=q;g.fillRect(0,0,w,h)},1,1);fade.wrapS=fade.wrapT=T3.ClampToEdgeWrapping;
+
+// ---------- materials
+const M={},std=(k,c,o={})=>{const {map,r=.75,m=0,...x}=o;M[k]=new T3.MeshStandardMaterial({color:map?0xffffff:lin(c),map:map||null,roughness:r,metalness:m,...x});return M[k]};
+std('wall','#efe6da',{r:.95});std('wallP','#f3e5cf',{r:.95});std('wallH','#c9c7c4',{r:.95});std('wallO','#e6dccb',{r:.95});std('slate','#7b7f89',{r:.9});std('white','#f4f0ea',{r:.6});std('ceil','#f7f3ec',{r:1,emissive:lin('#f2dfc4'),emissiveIntensity:.3});
+std('flHall','',{map:tiles('#cfc2af','#8f7653','rgba(112,94,74,.9)'),r:.42});std('flBed','',{map:tiles('#c9b496','#8f7148','rgba(108,86,60,.9)'),r:.5});std('flOff','',{map:tiles('#c6b69f','#846b4b','rgba(104,86,64,.9)'),r:.5});M.flKit=M.flHall;std('flH','',{map:tiles('#9a9793','#5f5d5b','rgba(66,65,64,.9)'),r:.52});
+std('tileS','',{map:stone('#cdbda6',2,'rgba(110,90,70,.55)'),r:.5});std('tileG','',{map:stone('#968a7d',2,'rgba(60,50,45,.6)'),r:.5});
+std('oak','',{map:wood('#a9774a'),r:.55});std('walnut','',{map:wood('#65432c'),r:.5});std('teak','',{map:wood('#b27436',.2),r:.4});std('inner','',{map:wood('#cfb28c',.08),r:.7});
+std('black','#1d1c1b',{r:.45});std('char','#2c2b2a',{r:.6});std('steel','#c4c6c8',{r:.34,m:.5});std('dsteel','#5c5e60',{r:.3,m:.8});std('brass','#b98b4a',{r:.3,m:.8});std('gapm','#0c0b0a',{r:.9});
+std('sofa','',{map:cloth('#b79f87'),r:1});std('sofa2','',{map:cloth('#a08770'),r:1});std('cream','',{map:cloth('#efe4d3'),r:1});std('sheet','',{map:cloth('#f3ece1'),r:1});std('terra','',{map:cloth('#b5653f'),r:1});std('sand','',{map:cloth('#cdb28a'),r:1});std('grey','',{map:cloth('#5b5956'),r:1});std('dark','',{map:cloth('#34322f'),r:1});std('rug','',{map:cloth('#cbb79c'),r:1});std('rugG','',{map:cloth('#77746f'),r:1});std('navy','',{map:cloth('#2b3a55'),r:1});
+std('screen','#08090b',{r:.18});std('leaf','#4d6b3a',{r:.9});std('clay','#a4623d',{r:.85});std('red','#a93b24',{r:.7});std('yellow','#d19a22',{r:.8});std('chilli','#a3331b',{r:.8});std('green','#68793d',{r:.8});std('rice','#e9dfc6',{r:.8});std('dal','#c98a2c',{r:.8});std('brown','#5c3a22',{r:.8});std('blue','#4f6f8c',{r:.8});std('paper','#ece6d8',{r:.9});std('porc','#fbfaf7',{r:.2});std('mirror','#c9d2d4',{r:.06,m:1});
+const glassM=(k,c,o)=>{M[k]=new T3.MeshStandardMaterial({color:lin(c),transparent:true,opacity:o,roughness:.08,metalness:.1,depthWrite:false});M[k].userData.ns=true};glassM('glass','#bcd3d6',.16);glassM('smoke','#3a332c',.3);
+const glowc=(k,c,s)=>{M[k]=new T3.MeshBasicMaterial({color:lin(c).multiplyScalar(s)});M[k].userData.ns=true};glowc('led','#ffc27a',3.2);glowc('lamp','#ffd9a6',2.2);glowc('disp','#8fd6ff',1.2);
+M.glow=new T3.MeshBasicMaterial({color:lin('#ffb765').multiplyScalar(.85),map:fade,transparent:true,blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide});M.glow.userData.ns=true;fade.encoding=T3.LinearEncoding;
+M.sky=new T3.MeshBasicMaterial({color:0x111111});M.sky.userData.ns=true;
+['sh','up','slat','top','splash','shEdge'].forEach(k=>std(k,'#fff',{r:.5}));
+const marW=marble('#efeae2','#a58a68'),marB=marble('#2b2927','#8a7d6e');
+const LK={sage:{sh:'#55655a',up:'#5e6e62',top:marW,splash:marW,slat:wood('#9a6a40'),sr:.45},warm:{sh:'#cbbca8',up:'#d4c7b5',top:marW,splash:marW,slat:wood('#9a6a40'),sr:.42},char:{sh:'#4e4c4a',up:'#565452',top:marB,splash:stone('#cbbcaa',0),slat:wood('#5a3d2a'),sr:.45},must:{sh:'#857d74',up:'#cf9a1e',top:marW,splash:marW,slat:wood('#4b3527'),sr:.42}};
+function look(){const l=LK[S.k]||LK.warm;M.sh.color.copy(lin(l.sh));M.up.color.copy(lin(l.up));M.sh.roughness=M.up.roughness=l.sr;for(const k of['top','splash','slat']){M[k].map=l[k];M[k].needsUpdate=true}M.top.roughness=.22;M.splash.roughness=.3}
+
+// ---------- geometry buffers
+let B,T=new T3.Matrix4(),root=null,opens=[],ceilG=null,roomNow='';
+const mk=()=>({});let EX={};const only=fn=>{const k=B;B=EX;fn();B=k}; // only() = seen from inside, not from above
+const v=new T3.Vector3(),nm=new T3.Matrix3(),n=new T3.Vector3();
+function put(mat,geo,m){const q=geo.index?geo.toNonIndexed():geo,p=q.attributes.position,a=q.attributes.normal,b=B[mat]||(B[mat]={p:[],n:[],u:[]});const X=m?T.clone().multiply(m):T;nm.getNormalMatrix(X);
+ for(let i=0;i<p.count;i++){const lx=v.fromBufferAttribute(p,i);if(m)lx.applyMatrix4(m);const px=v.x,py=v.y,pz=v.z;n.fromBufferAttribute(a,i);const nn=n.clone();if(m)nn.transformDirection(m);const ax=Math.abs(nn.x),ay=Math.abs(nn.y),az=Math.abs(nn.z);
+  if(ay>=ax&&ay>=az)b.u.push(px,pz);else if(ax>az)b.u.push(pz,py);else b.u.push(px,py);
+  v.set(px,py,pz).applyMatrix4(T);b.p.push(v.x,v.y,v.z);n.applyMatrix3(nm).normalize();b.n.push(n.x,n.y,n.z)}}
+const tr=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>new T3.Matrix4().compose(new T3.Vector3(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz)),new T3.Vector3(sx,sy,sz));
+const G={box:new T3.BoxGeometry(1,1,1).toNonIndexed()},gc={};
+const box=(m,x0,x1,y0,y1,z0,z1)=>put(m,G.box,tr((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,0,0,x1-x0,y1-y0,z1-z0));
+const soft=(m,x0,x1,y0,y1,z0,z1,r=.05,ry=0)=>{const a=x1-x0,b=y1-y0,c=z1-z0;r=Math.min(r,a/2.01,b/2.01,c/2.01);put(m,new T3.RoundedBoxGeometry(a,b,c,3,r),tr((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,ry))};
+const cyl=(m,x,y,z,r,h,r2=r,s=20)=>{const k=[r2,r,h,s].join();put(m,gc[k]||(gc[k]=new T3.CylinderGeometry(r2,r,h,s).toNonIndexed()),tr(x,y+h/2,z))};
+const rod=(m,x0,y0,z0,x1,y1,z1,r)=>{const a=new T3.Vector3(x0,y0,z0),b=new T3.Vector3(x1,y1,z1),d=b.clone().sub(a),l=d.length();put(m,new T3.CylinderGeometry(r,r,l,10),new T3.Matrix4().compose(a.add(b).multiplyScalar(.5),new T3.Quaternion().setFromUnitVectors(new T3.Vector3(0,1,0),d.normalize()),new T3.Vector3(1,1,1)))};
+const ball=(m,x,y,z,r,sy=1)=>put(m,gc['b'+r]||(gc['b'+r]=new T3.SphereGeometry(r,16,12).toNonIndexed()),tr(x,y,z,0,0,0,1,sy,1));
+function quad(m,a,b,c,d){const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));g.computeVertexNormals();const i=(B[m]||(B[m]={p:[],n:[],u:[]})).u.length;put(m,g);B[m].u.splice(i,12,0,0,1,0,1,1,0,0,1,1,0,1)}
+// glow on a surface: bright along a-b, fading to d-c
+const glow=(a,b,c,d)=>quad('glow',a,b,c,d);
+function bake(b,g,o){for(const k in b){const q=new T3.BufferGeometry();q.setAttribute('position',new T3.Float32BufferAttribute(b[k].p,3));q.setAttribute('normal',new T3.Float32BufferAttribute(b[k].n,3));q.setAttribute('uv',new T3.Float32BufferAttribute(b[k].u,2));const m=new T3.Mesh(q,M[k]);m.castShadow=!M[k].userData.ns;m.receiveShadow=!M[k].userData.ns;if(M[k].transparent)m.renderOrder=k==='glow'?1:2;if(o)m.userData.o=o;g.add(m)}}
+const at=(x,z,ry,fn,y=0)=>{const o=T.clone();T.multiply(tr(x,y,z,0,ry));fn();T.copy(o)};
+// something that opens. kind: hinge (about y), lift (about x), slide (along z)
+function opn(kind,x,y,z,amt,label,note,fn){const keep=B,kt=T.clone(),outer=new T3.Group(),inner=new T3.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(T).multiply(tr(x,y,z));outer.add(inner);B=mk();T=new T3.Matrix4();const o={kind,amt,inner,label,note,room:roomNow,t:0,to:0};fn();bake(B,inner,o);B=keep;T=kt;root.add(outer);opens.push(o);return o}
+
+// ---------- cabinet kit. Local axes: x to the right as you face it, y up, z towards you. Front plane z=0.
+const TH=.018;
+function carcass(x,w,y,h,d,shelves,mat='inner'){box(mat,x,x+TH,y,y+h,-d,-.002);box(mat,x+w-TH,x+w,y,y+h,-d,-.002);box(mat,x,x+w,y,y+TH,-d,-.002);box(mat,x,x+w,y+h-TH,y+h,-d,-.002);box(mat,x,x+w,y,y+h,-d,-d+.01);for(const s of shelves||[])box(mat,x+TH,x+w-TH,y+s-.009,y+s+.009,-d+.01,-.03)}
+function leaf(x,w,y,h,hingeLeft,mat,o){const g=.002,gl=o.glass;opn('hinge',hingeLeft?x+g:x+w-g,y+g,0,hingeLeft?-1.75:1.75,o.label,o.note,()=>{const a=hingeLeft?0:-(w-2*g),b=hingeLeft?w-2*g:0,H=h-2*g;
+ if(gl){const f=.022;box('black',a,a+f,0,H,0,.02);box('black',b-f,b,0,H,0,.02);box('black',a+f,b-f,0,f,0,.02);box('black',a+f,b-f,H-f,H,0,.02);box('smoke',a+f,b-f,f,H-f,.008,.012)}else box(mat,a,b,0,H,0,.02);
+ if(o.handle!=='none'){const hx=hingeLeft?b-.035:a+.035,hl=o.hl||Math.min(.22,H*.4),hy=o.top?.04:o.low?H-.05-hl:H/2-hl/2;box(o.hm||'black',hx-.006,hx+.006,hy,hy+hl,.02,.04)}if(o.on)o.on(a,b,H)})}
+function cabinet(x,w,y,h,d,o){carcass(x,w,y,h,d,o.shelves,o.inner);const k=o.leaves||1,lw=w/k;for(let i=0;i<k;i++)leaf(x+i*lw,lw,y,h,k>1?i%2===0:o.left!==false,o.mat||'sh',o);if(o.fill)o.fill(x+TH,w-2*TH,y+TH,d);if(o.led)box('led',x+TH,x+w-TH,y+h-TH-.008,y+h-TH,-.05,-.035)}
+function lifts(x,w,y,h,d,o){carcass(x,w,y,h,d,o.shelves);opn('lift',x,y+h,0,-1.5,o.label,o.note,()=>{box(o.mat||'up',.002,w-.002,-h+.002,-.002,0,.02)});if(o.fill)o.fill(x+TH,w-2*TH,y+TH,d)}
+function drawers(x,w,y,h,d,list,o={}){carcass(x,w,y,h,d,null,o.inner);let top=y+h;for(const q of list){const dh=q.h*h;top-=dh;const y0=top;opn('slide',x,y0,0,d*.72,q.label,q.note,()=>{box(o.mat||'sh',.002,w-.002,.002,dh-.024,0,.02);box('gapm',.004,w-.004,dh-.024,dh-.004,-.012,.004);const bh=Math.min(dh-.05,.2);box('inner',.03,w-.03,.02,.03,-d+.05,0);box('inner',.03,.042,.03,bh,-d+.05,0);box('inner',w-.042,w-.03,.03,bh,-d+.05,0);box('inner',.03,w-.03,.03,bh,-d+.05,-d+.062);if(q.fill)q.fill(.05,w-.1,.032,d-.1)})}}
+function pullout(x,w,y,h,d,label,note,fill){carcass(x,w,y,h,d);opn('slide',x,y,0,d*.8,label,note,()=>{box('sh',.002,w-.002,.002,h-.024,0,.02);box('gapm',.004,w-.004,h-.024,h-.004,-.012,.004);for(const s of[.05,h*.5]){box('steel',.02,w-.02,s,s+.008,-d+.05,0);box('steel',.02,.026,s+.06,s+.066,-d+.05,0);box('steel',w-.026,w-.02,s+.06,s+.066,-d+.05,0)}fill(w,h,d)})}
+// contents
+const JC=['yellow','chilli','green','brown','dal','rice'];
+const jar=(x,y,z,r,h,c)=>{cyl(c,x,y,z,r,h*.82,r,14);cyl('black',x,y+h*.82,z,r*1.02,h*.18,r*1.02,14)};
+const jars=(x,w,y,z,r,h,k=0)=>{const n=Math.max(1,Math.floor(w/(r*2.35)));for(let i=0;i<n;i++)jar(x+w*(i+.5)/n,y,z,r,h,JC[(i+k)%6])};
+const plates=(x,y,z,r,n,m='porc')=>{for(let i=0;i<n;i++)cyl(m,x,y+i*.012,z,r*.75,.009,r,24)};
+const bowls=(x,y,z,r,n,m='steel')=>{for(let i=0;i<n;i++)cyl(m,x,y+i*.018,z,r*.6,.04,r,20)};
+const glasses=(x,w,y,z,m='glass')=>{const n=Math.floor(w/.09);for(let i=0;i<n;i++){cyl(m,x+w*(i+.5)/n,y,z,.028,.11,.034,14);cyl('porc',x+w*(i+.5)/n,y,z,.027,.006,.027,14)}};
+const pot=(x,y,z,r,h)=>{cyl('steel',x,y,z,r,h,r,24);cyl('dsteel',x,y+h,z,r*1.02,.008,r*1.02,24);cyl('black',x,y+h+.008,z,.016,.025,.02,12)};
+const kadhai=(x,y,z,r)=>{cyl('black',x,y,z,r*.5,.08,r,24);rod('black',x-r*1.25,y+.07,z,x+r*1.25,y+.07,z,.008)};
+const plant=(x,y,z,s=1,p='white')=>{cyl(p,x,y,z,.06*s,.12*s,.08*s,18);for(let i=0;i<26;i++){const a=i*2.4,l=(.06+.2*rnd())*s,e=.1*s*(.3+rnd()*.9);const X=x+Math.cos(a)*e,Z=z+Math.sin(a)*e,Y=y+.12*s+l;rod('leaf',x,y+.1*s,z,X,Y,Z,.003*s);put('leaf',gc.b1||(gc.b1=new T3.SphereGeometry(1,8,6).toNonIndexed()),tr(X,Y,Z,Math.sin(a)*.9,-a,Math.cos(a*3)*.5-.5,.045*s,.006*s,.02*s))}};
+const clothes=(x,w,y,z)=>{rod('steel',x,y,z,x+w,y,z,.012);const cs=['blue','cream','dark','sand','terra','navy','sheet','grey'],n=Math.floor(w/.055);for(let i=0;i<n;i++){const l=.62+rnd()*.25;soft(cs[Math.floor(rnd()*8)],x+.02+i*.055,x+.055+i*.055,y-.04-l,y-.04,z-.2,z+.2,.015)}};
+const folded=(x,w,y,z)=>{const cs=['cream','blue','sand','grey','terra','sheet'],n=Math.max(1,Math.floor(w/.3));for(let i=0;i<n;i++)for(let k=0;k<4;k++)soft(cs[Math.floor(rnd()*6)],x+i*w/n+.02,x+(i+1)*w/n-.02,y+k*.05,y+k*.05+.045,z-.15,z+.15,.015)};
+const books=(x,w,y,z)=>{const cs=['brown','navy','paper','green','red','char'];let q=x;while(q<x+w-.05){const t=.03+rnd()*.03,h=.22+rnd()*.07;box(cs[Math.floor(rnd()*6)],q,q+t-.003,y,y+h,z-.1,z+.1);q+=t}};
+const tap=(x,y,z,m='black')=>{cyl(m,x,y,z,.018,.28,.012);rod(m,x,y+.28,z,x,y+.31,z+.08,.011);rod(m,x,y+.31,z+.08,x,y+.24,z+.19,.011);rod(m,x+.02,y+.06,z,x+.08,y+.09,z,.007)};
+const socket=(x,y,z)=>{box('black',x-.07,x+.07,y-.04,y+.04,z,z+.008);for(const q of[-.035,.035])box('char',x+q-.02,x+q+.02,y-.025,y+.025,z+.008,z+.012)};
+const pend=(x,z,y,m='black')=>{rod('black',x,y+.25,z,x,WH,z,.004);cyl(m,x,y,z,.05,.25,.05,24);cyl('lamp',x,y-.004,z,.04,.006,.04,20)};
+
+// curved back: an arc of thickness t, behind the seat
+const arcB=(m,R0,t,a,y0,y1,z)=>{const sh=new T3.Shape();sh.absarc(0,0,R0,PI/2-a,PI/2+a,false);sh.absarc(0,0,R0-t,PI/2+a,PI/2-a,true);const g=new T3.ExtrudeGeometry(sh,{depth:y1-y0-.02,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:3,curveSegments:22});put(m,g,tr(0,y0+.01,z,-PI/2))};
+// furniture
+function bed(x0,x1,z0,z1,head,c){// head 'n' or 's'
+ const s=head==='n'?1:-1,H=head==='n'?z0:z1,F=head==='n'?z1:z0,w=x1-x0,zz=(a,b)=>s>0?[H+a,H+b]:[H-b,H-a],L=Math.abs(F-H);
+ box(c.base,x0,x1,.08,.28,...zz(.06,L));box('gapm',x0+.05,x1-.05,0,.08,...zz(.1,L-.06));soft('sheet',x0+.02,x1-.02,.26,.5,...zz(.07,L-.02),.06);
+ soft(c.duvet,x0-.02,x1+.02,.36,.55,...zz(.72,L+.01),.07);soft('sheet',x0-.015,x1+.015,.5,.565,...zz(.62,.86),.03);soft(c.throw,x0-.03,x1+.03,.4,.572,...zz(L-.62,L-.22),.04);
+ soft(c.head,x0-.06,x1+.06,.1,1.1,...zz(0,.08),.03);const k=w>1.2?2:1;for(let i=0;i<k;i++){const a=x0+w*(i+.08)/k,b=x0+w*(i+.92)/k;soft('cream',a,b,.5,.64,...zz(.12,.5),.07);soft(c.cush,a+.1,b-.1,.56,.7,...zz(.4,.6),.06)}}
+function sofaS(x0,x1,z0,z1,seats){// backrest at z0, faces +z
+ const a=.16;soft('sofa',x0,x1,.07,.34,z0,z1,.04);soft('sofa',x0,x1,.3,.78,z0,z0+.2,.06);soft('sofa',x0,x0+a,.3,.58,z0,z1,.05);soft('sofa',x1-a,x1,.3,.58,z0,z1,.05);const w=(x1-x0-2*a)/seats;for(let i=0;i<seats;i++){const q=x0+a+i*w;soft('sofa2',q+.005,q+w-.005,.32,.47,z0+.18,z1+.01,.05);soft('sofa',q+.02,q+w-.02,.44,.8,z0+.16,z0+.34,.07)}
+ soft('cream',x0+a+.04,x0+a+.42,.47,.8,z0+.32,z0+.43,.06,.25);soft('terra',x1-a-.42,x1-a-.06,.47,.78,z0+.32,z0+.43,.06,-.25);for(const x of[x0+.08,x1-.08])for(const z of[z0+.08,z1-.08])cyl('black',x,0,z,.018,.08)}
+function chair(x,z,ry,m){at(x,z,ry,()=>{soft(m,-.23,.23,.4,.48,-.22,.23,.04);arcB(m,.25,.035,1.25,.5,.79,0);for(const a of[-.17,.17])for(const b of[-.15,.17])rod('black',a*.8,.41,b*.8,a*1.15,0,b*1.15,.012)})}
+function stool(x,z,ry){at(x,z,ry,()=>{soft('cream',-.2,.2,.62,.7,-.18,.19,.04);arcB('cream',.215,.03,1.25,.71,.95,0);for(const a of[-.14,.14])for(const b of[-.13,.14]){rod('black',a*.8,.63,b*.8,a*1.3,0,b*1.3,.011);}for(const s of[-1,1]){rod('brass',-.17,.24,s*.165,.17,.24,s*.165,.007);rod('brass',s*.17,.24,-.165,s*.17,.24,.165,.007)}})}
+function officeChair(x,z,ry){at(x,z,ry,()=>{soft('dark',-.24,.24,.44,.52,-.23,.24,.04);soft('dark',-.22,.22,.6,1.12,-.27,-.21,.03);rod('black',0,.5,-.22,0,.7,-.26,.02);cyl('black',0,.1,0,.025,.34);for(let i=0;i<5;i++){const a=i*1.257;rod('black',0,.1,0,Math.cos(a)*.28,.05,Math.sin(a)*.28,.014);ball('black',Math.cos(a)*.28,.03,Math.sin(a)*.28,.028)}for(const s of[-1,1]){rod('black',s*.25,.5,0,s*.27,.68,0,.012);box('black',s*.27-.025,s*.27+.025,.68,.7,-.12,.12)}})}
+function roundTable(x,z,r,h,m='top'){cyl(m,x,h-.03,z,r,.03,r,48);cyl('black',x,.02,z,.03,h-.05,.03);cyl('black',x,0,z,r*.5,.02,r*.5,36)}
+const rug=(m,x0,x1,z0,z1)=>soft(m,x0,x1,0,.016,z0,z1,.006);
+function flutes(m,x,w,y0,y1,z,p=.045){box('gapm',x,x+w,y0,y1,z-.014,z-.01);const n=Math.round(w/p);for(let i=0;i<n;i++)box(m,x+i*w/n+.009,x+(i+1)*w/n-.009,y0,y1,z-.012,z+.018)}
+// curtain along x at z
+function curtain(m,x0,x1,z,y0=.04,y1=2.3){const n=Math.max(3,Math.round((x1-x0)/.07));for(let i=0;i<n;i++){const X=x0+(x1-x0)*(i+.5)/n;cyl(m,X,y0,z+(i%2?.018:-.018),.034,y1-y0,.034,10)}}
+
+// ---------- shell
+function paint(x,z){for(const f of FL)if(x>=f[1]&&x<=f[2]&&z>=f[3]&&z<=f[4])return S.s==='now'?'wall':{hall:'wall',kitchen:'wall',parents:'wallP',harit:'wallH',store:'wallO',wash:z<3.85&&x>8?'tileG':'tileS'}[f[0]];return 'slate'}
+function cutBox(x0,x1,y0,y1,z0,z1,red){const cx=(x0+x1)/2,cz=(z0+z1)/2,e=.06;const q=(m,a,b,c,d)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute([...a,...b,...c,...a,...c,...d],3));g.computeVertexNormals();put(m,g)},r=m=>red?'red':m;
+ q(r(y1>2.4?'slate':paint(cx,cz)==='slate'?'white':'white'),[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]);if(y0>.01)q(r('white'),[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]);
+ q(r(paint(cx,z1+e)),[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]);q(r(paint(cx,z0-e)),[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]);
+ q(r(paint(x1+e,cz)),[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]);q(r(paint(x0-e,cz)),[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0])}
+const W2=.055;
+function shell(){
+ const FM={hall:'flHall',kitchen:'flKit',parents:'flHall',harit:'flHall',store:'flHall',wash:'tileS'};
+ for(const f of FL){const m=f[0]==='wash'&&f[3]<3&&f[1]>8?'tileG':FM[f[0]];box(m,f[1],f[2],-.1,0,f[3],f[4])}
+ const xs=[...new Set(FL.flatMap(f=>[f[1],f[2]]))],zs=[...new Set(FL.flatMap(f=>[f[3],f[4]]))];
+ for(const[x0,z0,x1,z1,t,fl]of walls()){const V=x0===x1,red=!!fl,a0=V?z0:x0,a1=V?z1:x1,solid=(p,q,y0,y1)=>{const c=[p,...(V?zs:xs).filter(s=>s>p+.02&&s<q-.02).sort((a,b)=>a-b),q];for(let i=0;i<c.length-1;i++)V?cutBox(x0-W2,x0+W2,y0,y1,c[i]-(i?0:W2*(t==='w')),c[i+1]+(i<c.length-2?0:W2*(t==='w')),red):cutBox(c[i]-(i?0:W2*(t==='w')),c[i+1]+(i<c.length-2?0:W2*(t==='w')),y0,y1,z0-W2,z0+W2,red)};
+  if(t==='w')solid(a0,a1,0,WH);
+  else if(t==='d'){solid(a0,a1,2.08,WH);const w=a1-a0;roomNow='doors';
+   const key=[x0,z0].join(),D={'0.1,10.8':[1,-1,'Main door'],'5.31,3.2':[0,1,'Harit\'s room door'],'5.31,4.85':[0,1,'Parents\' room door'],'8.52,2.16':[0,1,'Washroom door'],'8.52,4.85':[0,1,'Washroom door'],'4.35,3.07':[1,-1,'Office door'],'4.26,3.3':[0,-1,'Common washroom door'],'6.95,8.7':[0,1,'Gallery door']}[key]||[0,1,'Door'];
+   const jm=S.s==='now'?'white':'oak';
+   // jambs and leaf, drawn along local x
+   const fr=()=>{box(jm,0,.03,0,2.08,-W2-.01,W2+.01);box(jm,w-.03,w,0,2.08,-W2-.01,W2+.01);box(jm,0,w,2.05,2.08,-W2-.01,W2+.01);const left=D[0]===0;opn('hinge',left?.03:w-.03,0,0,(left?1:-1)*D[1]*1.35,D[2],'',()=>{const a=left?0:-(w-.06),b=left?w-.06:0;box(red?'red':S.s==='now'?'white':'oak',a,b,.01,2.04,-.018,.018);const h=left?b-.06:a+.06;for(const s of[-1,1])rod('black',h,1,s*.018,h,1,s*.05,.01),rod('black',h,1,s*.05,h+(left?-.1:.1),1,s*.05,.008)})};
+   V?at(x0,z0,-PI/2,()=>{fr()}):at(x0,z0,0,fr)}
+  else{const full=t==='f',sl=full?.12:key2(x0,z0),hd=full?2.4:2.15;solid(a0,a1,0,sl);solid(a0,a1,hd,WH);const w=a1-a0,fr=()=>{const p=Math.max(2,Math.round(w/.75));box('black',0,w,sl,sl+.04,-.03,.03);box('black',0,w,hd-.04,hd,-.03,.03);for(let i=0;i<=p;i++){const x=w*i/p;box('black',Math.max(0,x-.018),Math.min(w,x+.018),sl,hd,-.03,.03)}box('glass',0,w,sl+.04,hd-.04,-.004,.004)};V?at(x0,z0,-PI/2,fr):at(x0,z0,0,fr);
+   // daylight seen through the glass, only from inside
+   const o=.35,ins=V?(paint(x0+.3,(z0+z1)/2)!=='slate'):(paint((x0+x1)/2,z0+.3)!=='slate');only(()=>{if(V&&x0===6.95){}else if(V){const X=ins?x0-o:x0+o;ins?quad('sky',[X,0,z1+.3],[X,0,z0-.3],[X,WH,z0-.3],[X,WH,z1+.3]):quad('sky',[X,0,z0-.3],[X,0,z1+.3],[X,WH,z1+.3],[X,WH,z0-.3])}else if(Math.abs(z0-8.5)>.01){const Z=z0-o;quad('sky',[x0-.3,0,Z],[x1+.3,0,Z],[x1+.3,WH,Z],[x0-.3,WH,Z])}})}
+ }}
+const key2=(x,z)=>x===0?1.34:x===6.95?1:x===8.52&&z===.6?.84:z===8.5&&x===8.3?.95:x===2.35?1:.85;
+
+// ---------- rooms, new design
+function kitchen(){roomNow='kitchen';
+ const SX=8.24,L=w=>SX-w,ds=.58;
+ // south run, faces the hall
+ at(SX,10.16,PI,()=>{const w=(a,b)=>[L(b),b-a],y=.1,h=.75;box('gapm',L(6.9),L(2.86),0,.1,-ds+.02,-.06);box('gapm',L(7.58),L(7.05),0,.1,-ds+.02,-.06);
+  // glow under the base units
+  glow([L(2.9),.004,-.05],[L(6.9),.004,-.05],[L(6.9),.004,.38],[L(2.9),.004,.38]);box('led',L(6.9),L(3.5),.092,.1,-.05,-.03);
+  cabinet(...w(3.48,3.9),y,h,ds,{label:'Corner unit',note:'Big cookers and the pressure cooker.',low:1,shelves:[.36],fill:(x,W,y)=>{pot(x+.16,y,-.25,.12,.16);pot(x+.16,y+.36,-.25,.13,.12)}});
+  pullout(...w(3.9,4.12),y,h,ds,'Masala pull-out','Small masala jars on two racks, right beside the hob.',(W,H,d)=>{for(const s of[.06,H*.5+.01])for(let i=0;i<5;i++)jar(W/2,s,-.07-i*.09,.034,.12,JC[(i+(s>.2?2:0))%6])});
+  drawers(...w(4.12,4.92),y,h,ds,[{h:.24,label:'Spoon and knife drawer',note:'Spoons, knives and serving spoons, under the hob.',fill:(x,W,y,d)=>{for(let i=0;i<5;i++)box('inner',x+i*W/5,x+i*W/5+.008,y,y+.05,-d,-.04);for(let i=0;i<18;i++){const X=x+.04+(W-.08)*i/18;rod('steel',X,y+.015,-.1-rnd()*.05,X,y+.015,-.32,.006);ball('steel',X,y+.015,-.34,.014,.5)}}},{h:.38,label:'Kadhai and tawa drawer',note:'Kadhai, tawa and lids.',fill:(x,W,y)=>{kadhai(x+.2,y,-.25,.15);cyl('black',x+W-.2,y,-.25,.16,.015,.16,28);cyl('black',x+W-.2,y+.02,-.25,.14,.015,.14,28)}},{h:.38,label:'Pots drawer',note:'Patilas and big vessels.',fill:(x,W,y)=>{pot(x+.16,y,-.25,.13,.13);pot(x+.44,y,-.22,.1,.1);pot(x+.6,y,-.4,.08,.1)}}]);
+  pullout(...w(4.92,5.12),y,h,ds,'Oil and bottle pull-out','Oil, ghee, vinegar and sauces.',(W,H,d)=>{for(const s of[.06,H*.5+.01])for(let i=0;i<5;i++){cyl(['yellow','dal','green','brown','paper'][i],W/2,s,-.07-i*.09,.033,.17,.03);cyl('black',W/2,s+.17,-.07-i*.09,.015,.05,.013)}});
+  drawers(...w(5.12,5.65),y,h,ds,[{h:.24,label:'Katori drawer',note:'Katoris and small bowls.',fill:(x,W,y)=>{for(let i=0;i<4;i++)for(let j=0;j<2;j++)bowls(x+.06+i*.11,y,-.15-j*.18,.05,3)}},{h:.38,label:'Thali and plate drawer',note:'Daily plates stand here, so nothing has to be lifted down.',fill:(x,W,y)=>{plates(x+.13,y,-.2,.12,9,'steel');plates(x+W-.13,y,-.2,.12,9)}},{h:.38,label:'Dabba drawer',note:'Tiffins and storage boxes.',fill:(x,W,y)=>{for(let i=0;i<3;i++)soft(['blue','paper','green'][i],x+i*.15,x+.13+i*.15,y,y+.12,-.35,-.1,.015)}}]);
+  drawers(...w(5.65,6.18),y,h,ds,[{h:.5,label:'Atta drawer',note:'Deep drawer for the atta and rice bins.',fill:(x,W,y)=>{soft('paper',x,x+.2,y,y+.26,-.4,-.06,.02);soft('rice',x+.22,x+.42,y,y+.26,-.4,-.06,.02)}},{h:.5,label:'Dal drawer',note:'Large jars of dal and pulses.',fill:(x,W,y)=>{jars(x,W,y,-.12,.055,.2);jars(x,W,y,-.28,.055,.2,3)}}]);
+  cabinet(...w(6.18,6.9),y,h,ds,{leaves:2,low:1,label:'Under the sink',note:'Waste bin on one side, water filter on the other.',fill:(x,W,y)=>{cyl('char',x+.2,y,-.28,.13,.36,.15);for(let i=0;i<3;i++)cyl('porc',x+W-.1-i*.12,y+.1,-.3,.045,.34)}});
+  cabinet(...w(7.05,7.58),y,h,ds,{low:1,label:'Under the wet sink',note:'Vim, scrubbers and cleaning things, kept away from food.',fill:(x,W,y)=>{cyl('blue',x+.12,y,-.2,.05,.2);cyl('yellow',x+.25,y,-.2,.04,.16);cyl('red',x+.38,y,-.25,.05,.1)}});
+  // platform
+  box('top',L(6.92),L(2.86),.86,.9,-ds,.03);box('top',L(8.24),L(6.98),.86,.9,-ds,.03);box('splash',L(6.92),L(2.86),.9,1.5,-ds,-ds+.012);box('splash',L(8.24),L(6.98),.9,1.5,-ds,-ds+.012);
+  // sinks, as dark recesses with steel rims
+  for(const[a,b,k]of[[6.26,6.86,'steel'],[7.2,8.02,'dsteel']]){const x=L(b),X=L(a);box('steel',x-.012,X+.012,.9,.905,-.47,-.07);box(k,x,X,.9,.9062,-.458,-.082);box('gapm',x+.02,X-.02,.9,.9066,-.44,-.1);cyl('steel',(x+X)/2,.9064,-.27,.03,.002);tap((x+X)/2,.9,-.52,k==='steel'?'black':'steel')}
+  for(let i=0;i<4;i++)plates(L(6.1)+0,.9,-.4,0.001,0);
+  soft('green',L(7.1),L(7.14),.9,.95,-.5,-.42,.01);
+  // hob and chimney
+  box('screen',L(4.92),L(4.12),.9,.912,-.5,-.04);for(const[a,b]of[[4.3,-.38],[4.3,-.16],[4.74,-.38],[4.74,-.16]]){cyl('dsteel',L(a),.912,b,.05,.012);cyl('black',L(a),.924,b,.03,.01);for(let i=0;i<4;i++){const q=i*PI/2+.78;rod('black',L(a)+Math.cos(q)*.03,.945,b+Math.sin(q)*.03,L(a)+Math.cos(q)*.1,.945,b+Math.sin(q)*.1,.005)}}for(let i=0;i<4;i++)cyl('steel',L(4.4+i*.08),.912,-.065,.014,.016);
+  pot(L(4.74),.948,-.38,.1,.11);
+  box('black',L(4.9),L(4.14),1.5,1.56,-ds,-.1);box('dsteel',L(4.72),L(4.32),1.56,1.78,-ds,-.28);box('lamp',L(4.7),L(4.62),1.498,1.5,-.3,-.22);box('lamp',L(4.42),L(4.34),1.498,1.5,-.3,-.22);
+  // light on the splashback
+  box('led',L(6.1),L(2.9),1.488,1.5,-ds+.2,-ds+.215);glow([L(4.12),1.49,-ds+.014],[L(2.9),1.49,-ds+.014],[L(2.9),.92,-ds+.014],[L(4.12),.92,-ds+.014]);glow([L(6.12),1.49,-ds+.014],[L(4.92),1.49,-ds+.014],[L(4.92),.92,-ds+.014],[L(6.12),.92,-ds+.014]);
+  // things on the platform
+  soft('oak',L(5.5),L(5.26),.9,1.22,-ds+.03,-ds+.055,.01);soft('walnut',L(5.4),L(5.2),.9,1.14,-ds+.06,-ds+.08,.01);plant(L(6.02),.9,-.42,.9,'white');jars(L(3.85),.3,.9,-.46,.045,.16);socket(L(5.75),1.12,-ds+.013);socket(L(3.65),1.2,-ds+.013);cyl('paper',L(5.02),.9,-.45,.055,.14,.06);for(let i=0;i<5;i++)rod('oak',L(5.02)+(i-2)*.015,.95,-.45,L(5.02)+(i-2)*.035,1.2,-.45,.006);
+  // upper units hang on the wall: front plane 23 cm back
+  at(0,-.23,0,()=>{const d=.35,y=1.5,h=.6,f=(a,b)=>w(a,b);
+   cabinet(...f(3.48,4.12),y,h,d,{mat:'up',leaves:2,glass:1,led:1,top:1,label:'Masala shelf',note:'Three shelves of masala jars behind glass, next to the hob.',shelves:[.2,.4],fill:(x,W,y)=>{for(let k=0;k<3;k++){jars(x,W,y+k*.2,-.1,.036,.13,k);jars(x,W,y+k*.2,-.22,.036,.13,k+2)}}});
+   cabinet(...f(4.92,5.55),y,h,d,{mat:'up',leaves:2,glass:1,led:1,top:1,label:'Glasses and cups',note:'Glasses, cups and the tea set.',shelves:[.2,.4],fill:(x,W,y)=>{for(let k=0;k<3;k++)glasses(x,W,y+k*.2,-.16,k===1?'porc':'steel')}});
+   cabinet(...f(5.55,6.18),y,h,d,{mat:'up',leaves:2,top:1,handle:'none',label:'Snacks and tea',note:'Tea, coffee, sugar, biscuits and namkeen.',shelves:[.3],fill:(x,W,y)=>{jars(x,W,y,-.15,.05,.19,1);jars(x,W,y+.3,-.15,.05,.19,3)}});
+   // open plate rack above the clean sink
+   {const a=L(6.9),b=L(6.18);box('black',a,b,y+.1,y+.115,-d,0);box('black',a,b,y+.42,y+.435,-d,0);for(const x of[a,b-.012])box('black',x,x+.012,y+.1,y+.6,-d,0);for(let i=0;i<14;i++){const X=a+.08+i*.052;put('porc',new T3.CylinderGeometry(.1,.1,.008,24),tr(X,y+.22,-.17,0,0,PI/2))}for(let i=0;i<5;i++)bowls(a+.1+i*.16,y+.435,-.17,.055,3,'porc');box('led',a+.02,b-.02,y+.095,y+.1,-.2,-.185)}
+   const lofts=[[3.48,4.12,'Loft: big vessels','Festival vessels and large patilas.'],[4.12,4.92,'Loft above the chimney','Light things only, because the duct runs here.'],[4.92,5.55,'Loft: extra crockery','Guest plates and the dinner set.'],[5.55,6.18,'Loft: dry stock','Extra packets and bulk shopping.']];
+   for(const[a,b,l,nn]of lofts)lifts(...f(a,b),2.1,.39,d,{label:l,note:nn,fill:(x,W,y)=>{l.includes('crock')?plates(x+.2,y,-.18,.13,12):pot(x+W/2,y,-.18,.13,.18)}});
+   box('up',L(6.9),L(6.18),2.1,2.49,-d,-.02);
+  })});
+ // west side, the appliance side: tall unit first, then platform into the corner
+ at(3.46,10.74,PI/2,()=>{const l=z=>10.74-z,w=(a,b)=>[l(b),b-a],d=.6;box('gapm',0,l(9.3),0,.1,-d+.02,-.06);
+  glow([l(10.16),.004,-.05],[l(9.3),.004,-.05],[l(9.3),.004,.35],[l(10.16),.004,.35]);
+  // tall unit 9.30 - 9.92
+  const[x,W]=w(9.3,9.92);
+  drawers(x,W,.1,.4,d,[{h:1,label:'Baking drawer',note:'Trays, moulds and the mixer jars.',fill:(x,W,y)=>{box('dsteel',x,x+.4,y,y+.02,-.42,-.06);box('dsteel',x+.02,x+.38,y+.03,y+.05,-.4,-.08);cyl('glass',x+.14,y+.06,-.2,.06,.14);cyl('steel',x+.32,y+.06,-.2,.06,.12)}}]);
+  carcass(x,W,.5,.6,d);box('black',x+.02,x+W-.02,.52,1.08,-d+.05,-.01);opn('lift0',x+.02,.53,-.005,1.35,'Oven','Built in at waist height, so no bending.',()=>{box('screen',0,W-.04,0,.42,0,.025);rod('steel',.05,.38,.05,W-.09,.38,.05,.009);for(const q of[.06,W-.1])rod('steel',q,.38,.025,q,.38,.05,.006)});box('steel',x+.02,x+W-.02,.96,1.07,-.02,.012);box('disp',x+W/2-.06,x+W/2+.06,1,1.035,.012,.014);for(const q of[.1,W-.1])cyl('black',x+q,1.0,.02,.018,.03);
+  // air fryer shelf slides out
+  carcass(x,W,1.1,.46,d);box('led',x+.03,x+W-.03,1.53,1.54,-.1,-.085);opn('slide',x,1.1,0,.32,'Air fryer shelf','Slides out so steam does not hit the cabinet above.',()=>{box('oak',.02,W-.02,.02,.04,-d+.05,.01);soft('black',.16,.46,.04,.36,-.42,-.1,.06);box('char',.24,.38,.14,.2,-.1,-.05);box('disp',.26,.36,.28,.31,-.101,-.097)});socket(x+.1,1.35,-d+.012);
+  cabinet(x,W,1.56,.54,d,{mat:'up',leaves:2,top:1,label:'Appliance cupboard',note:'Toaster, sandwich maker and hand blender.',shelves:[.27],fill:(x,W,y)=>{soft('steel',x+.05,x+.3,y,y+.17,-.35,-.15,.03);soft('red',x+.34,x+.52,y,y+.12,-.35,-.12,.03);soft('char',x+.1,x+.4,y+.28,y+.4,-.35,-.12,.03)}});
+  lifts(x,W,2.1,.39,d,{label:'Loft above the oven',note:'Boxes and things used once a year.',fill:(x,W,y)=>soft('paper',x+.06,x+.4,y,y+.24,-.4,-.1,.01)});
+  box('sh',x-.018,x,.1,2.49,-d,.02);box('sh',x+W,x+W+.018,0,2.49,-d,.02);
+  // platform part 9.94 - 10.16, then corner
+  const X=l(10.16),XX=x-.018;cabinet(X,XX-X,.1,.75,d,{low:1,label:'Tray slot',note:'Chopping boards and trays stand here.',fill:(x,W,y)=>{box('oak',x+.04,x+.06,y,y+.45,-.4,-.05);box('steel',x+.1,x+.11,y,y+.4,-.4,-.05)}});
+  box('top',0,XX,.86,.9,-d,.03);box('splash',0,XX,.9,1.5,-d,-d+.012);
+  soft('yellow',.36,.52,.9,1.02,-.44,-.28,.04);cyl('glass',.44,1.02,-.36,.05,.2,.07);cyl('black',.44,1.22,-.36,.07,.03,.07);// mixer
+  soft('porc',.6,.74,.9,1.1,-.42,-.28,.05);rod('black',.77,.95,-.35,.77,1.07,-.35,.01);// kettle
+  socket(.44,1.32,-d+.013);socket(.66,1.32,-d+.013);
+  at(0,-.25,0,()=>{cabinet(.35,XX-.35,1.5,.6,.35,{mat:'up',top:1,label:'Mixer jars and lids',note:'Straight above the mixer.',shelves:[.3],fill:(x,W,y)=>{cyl('steel',x+.1,y,-.16,.06,.16);cyl('steel',x+.28,y,-.16,.05,.12);jars(x,W,y+.3,-.16,.045,.16)}});box('up',0,.35,1.5,2.49,-.35,0);lifts(.35,XX-.35,2.1,.39,.35,{label:'Loft',note:'Spare jars.'});box('led',.35,XX,1.488,1.5,-.15,-.135)});
+  glow([.02,1.49,-d+.014],[XX,1.49,-d+.014],[XX,.92,-d+.014],[.02,.92,-d+.014])});
+ // north side: pantry facing the platform. The fridge is left out until the family picks a place.
+ at(5.42,9.22,0,()=>{const d=.65;box('sh',.0,.02,0,2.49,-d,.0);{
+  // fridge
+  carcass(.03,.72,.04,1.78,.62,[.55,.85,1.15,1.45],'porc');for(let k=0;k<4;k++){const y=[.6,.9,1.2,1.47][k];soft(['green','paper','red','blue'][k],.1,.26,y,y+.14,-.4,-.15,.02);cyl(['paper','dal','green','clay'][k],.45,y,-.25,.05,.18);cyl('steel',.62,y,-.25,.07,.1)}box('lamp',.2,.58,1.79,1.8,-.4,-.3);
+  opn('hinge',.03,.58,0,-1.8,'Fridge','In the kitchen corner by the hall, in a tall unit with a loft above. The door opens towards the platform.',()=>{box('steel',0,.72,0,1.24,0,.05);rod('dsteel',.67,.3,.085,.67,.95,.085,.011);for(const q of[.3,.95])rod('dsteel',.67,q,.05,.67,q,.085,.008);box('screen',.2,.32,.75,.95,.05,.052)});opn('slide',.03,.04,0,.4,'Freezer drawer','',()=>{box('steel',0,.72,0,.53,0,.05);rod('dsteel',.1,.46,.085,.62,.46,.085,.011);box('porc',.04,.68,.04,.3,-.5,-.02)});
+  lifts(.02,.76,1.86,.63,d,{label:'Loft above the fridge',note:'Coolers, casseroles and party things.',fill:(x,W,y)=>{soft('blue',x+.08,x+.4,y,y+.28,-.45,-.15,.03)}});
+  }
+  // narrow pull-out pantry beside the fridge, so the gallery door stays clear
+  const x=.8,W=.3;box('sh',x+W,x+W+.02,0,2.49,-d,.02);box('gapm',x,x+W,0,.1,-d+.05,-.05);
+  pullout(x,W,.1,2,d-.05,'Pantry pull-out','Tall pull-out: dal, rice, masala packets and jars on both sides. Bulk atta and rice stay in the deep drawers by the hob.',(W,H,dd)=>{for(const s of[.05,H*.5])for(let i=0;i<5;i++)jar(W/2,s,-.07-i*.1,.04,.16,JC[i%6]);for(let i=0;i<4;i++)soft(['paper','rice','yellow','green'][i],W/2-.06,W/2+.06,H*.5+.3,H*.5+.48,-.1-i*.12,-.02-i*.12,.01)});
+  lifts(x,W,2.1,.39,d-.05,{label:'Pantry loft',note:'Extra packets.',mat:'sh'});
+  });
+ // matka stand in the gallery, under its window
+ box('oak',7.02,7.42,0,.5,9.6,10.04);cyl('clay',7.22,.5,9.82,.1,.1,.17);cyl('clay',7.22,.6,9.82,.17,.14,.15);cyl('clay',7.22,.74,9.82,.15,.06,.08);cyl('clay',7.22,.8,9.82,.09,.03,.09);rod('steel',7.37,.62,9.82,7.44,.62,9.82,.012);
+ // washing machine under its own top, next to the wet sink
+ at(7.6,9.46,-PI/2,()=>{const W=.66,d=.64;box('white',.02,W-.02,.03,.84,-d,-.01);opn('hinge',.1,.2,0,-1.7,'Washing machine','Front loading, beside the wet sink so it shares the drain. A top loader needs the lid space above left free.',()=>{put('steel',new T3.TorusGeometry(.2,.03,12,36),tr(.23,.23,.02));put('smoke',new T3.CylinderGeometry(.19,.19,.02,36),tr(.23,.23,.015,PI/2))});put('dsteel',new T3.CylinderGeometry(.19,.19,.02,36),tr(.33,.43,-.012,PI/2));box('screen',.38,.6,.74,.8,-.01,-.005);cyl('steel',.2,.755,.0,.025,.03);box('top',0,W,.86,.9,-d,.02);soft('blue',.1,.4,.9,1.06,-.5,-.2,.03)});
+ // island
+ at(3.85,8.6,0,()=>{const W=1.4;for(let i=0;i<2;i++)drawers(.04+i*.66,.66,.1,.75,.42,[{h:.3,label:'Island: napkins and mats',note:'Table mats, napkins and bottle openers.',fill:(x,w,y)=>soft('sand',x+.05,x+.35,y,y+.04,-.3,-.08,.01)},{h:.7,label:'Island: serving dishes',note:'Serving bowls, close to where you sit.',fill:(x,w,y)=>{bowls(x+.14,y,-.18,.1,4,'porc');bowls(x+.4,y,-.18,.1,3,'porc')}}]);box('gapm',.04,W-.04,0,.1,-.4,-.05);
+  box('top',-.02,W+.02,.9,.95,-.62,.04);box('top',-.02,.03,0,.9,-.62,.04);box('slat',.03,W,.0,.9,-.445,-.43);
+  soft('oak',.62,.98,.95,.965,-.42,-.18,.006);cyl('porc',.74,.965,-.3,.04,.07,.05);cyl('black',.88,.965,-.3,.05,.11,.035);plant(.22,.95,-.3,1,'char')});
+ at(5.25,8.155,PI,()=>{flutes('slat',0,1.35,.06,.88,0,.065);box('led',.02,1.35,.872,.884,.03,.042);glow([1.35,.87,.022],[.02,.87,.022],[.02,.45,.022],[1.35,.45,.022])});
+ for(const x of[4.07,4.65])stool(x,7.72,0);
+ for(const x of[4.15,4.55,4.95])pend(x,8.28,1.62);
+ only(()=>box('oak',3.8,5.24,2.4,2.47,7.95,8.62));
+}
+function tv(x,z0,west){roomNow='hall';// wall face at x, unit from z0, 1.72 long; faces left, or right on the west wall
+ const d=.36,F=west==='s'?[x,z0-d,PI]:west?[x+d,z0+1.72,PI/2]:[x-d,z0,-PI/2];at(F[0],F[1],F[2],()=>{const W=1.72;flutes('walnut',0,.28,0,2.45,-d+.03,.05);box('wall',.28,W,.0,2.45,-d,-d+.02);box('sand',.28,W,.62,1.95,-d+.02,-d+.04);box('led',.28,W,1.95,1.96,-d+.02,-d+.035);glow([.28,1.96,-d+.023],[W,1.96,-d+.023],[W,2.42,-d+.023],[.28,2.42,-d+.023]);
+  box('screen',.03,1.69,.82,1.77,-d+.06,-d+.09);box('black',.02,1.7,.81,1.78,-d+.045,-d+.062);
+  const k=W/3;for(let i=0;i<3;i++)drawers(i*k,k,.26,.3,d-.02,[{h:1,label:'TV unit drawer',note:['Remotes, chargers and the Wi-Fi router.','Set-top box and game console.','Papers and small things.'][i],fill:(x,w,y)=>{box('black',x+.04,x+.3,y,y+.05,-.2,-.06)}}],{mat:'cream'});box('walnut',0,W,.56,.585,-d,.01);box('led',.03,W-.03,.248,.258,-.2,-.185);glow([.0,.004,-.2],[W,.004,-.2],[W,.004,.35],[0,.004,.35]);
+  plant(.14,.585,-.16,1.1,'black');soft('char',.6,1.2,.585,.64,-.2,-.12,.02)})}
+function crockery(x,z0,W){roomNow='hall';const d=.36;at(x-d,z0,-PI/2,()=>{box('walnut',-.02,0,0,2.3,-d,.02);box('walnut',W,W+.02,0,2.3,-d,.02);box('walnut',-.02,W+.02,2.3,2.33,-d,.02);const k=Math.round(W/.45),w=W/k;
+  for(let i=0;i<k;i+=2){const q=Math.min(2,k-i);cabinet(i*w,w*q,.7,1.6,d-.02,{leaves:q,glass:1,led:1,hl:.3,inner:'walnut',label:'Crockery showcase',note:'Glasses on top, dinner plates and serving bowls below, all lit.',shelves:[.4,.8,1.2],fill:(x,WW,y)=>{for(const s of[.39,.79,1.19]){box('led',x,x+WW,y+s-.012,y+s-.006,-d+.06,-d+.07)}glasses(x,WW,y+1.2,-.17,'steel');glasses(x,WW,y+.8,-.17,'porc');for(let j=0;j<3;j++){plates(x+WW*(j+.5)/3,y+.4,-.18,.1,7);bowls(x+WW*(j+.5)/3,y,-.18,.1,4,'porc')}}})}
+  for(let i=0;i<k;i++)drawers(i*w,w,.08,.62,d-.02,[{h:.4,label:'Cutlery drawer',note:'Guest spoons, forks and napkins.',fill:(x,w,y)=>{for(let j=0;j<9;j++)rod('steel',x+.02+j*.035,y+.01,-.08,x+.02+j*.035,y+.01,-.24,.006)}},{h:.6,label:'Guest dinner set',note:'The good dinner set.',fill:(x,w,y)=>plates(x+w/2,y,-.16,.12,8)}],{mat:'walnut'});box('gapm',0,W,0,.08,-d+.02,-.04)})}
+function hall(){roomNow='hall';
+ // breakfast spot at the full window
+ roundTable(1.22,4.8,.34,.74);chair(.62,4.82,PI/2,'cream');chair(1.82,4.82,-PI/2,'cream');cyl('porc',1.12,.74,4.72,.035,.07,.045);cyl('porc',1.32,.74,4.9,.035,.07,.045);plant(1.24,.74,4.78,.7,'clay');pend(1.22,4.8,1.6,'brass');
+ curtain('cream',.1,.5,4.36);curtain('cream',2.0,2.34,4.36);box('black',.08,2.38,2.3,2.32,4.35,4.37);plant(2.5,0,4.6,2.6,'black');
+ // both 3-seat sofas stay where they are; the TV goes on the main door wall, right of the door, facing the window sofa
+ at(0,0,0,()=>sofaS(.38,2.54,5.42,6.13,3));at(.1,8.5,PI/2,()=>sofaS(0,2.16,0,.71,3));
+ rug('rug',.75,2.95,6.0,8.0);roundTable(1.75,7.1,.4,.36,'walnut');cyl('black',1.75,.36,7.1,.1,.012,.11);cyl('porc',1.68,.37,7.07,.03,.06,.035);soft('paper',1.8,1.98,.36,.385,7.1,7.33,.005);
+ tv(2.75,10.74,'s');crockery(5.25,5.95,1.35)
+ // shoe bench by the small window
+ at(.42,9.72,PI/2,()=>{for(let i=0;i<2;i++)opn('lift0',.02+i*.55,.08,0,.75,'Shoe bench','Sit to put shoes on. Two tilt-out racks hold the daily pairs, the rest go outside.',()=>{box('walnut',0,.54,0,.32,0,.02);box('inner',.02,.52,.03,.05,-.25,0);for(let j=0;j<3;j++){soft(['dark','brown','navy'][j],.05+j*.16,.12+j*.16,.05,.12,-.22,-.02,.03);soft(['dark','brown','navy'][j],.125+j*.16,.195+j*.16,.05,.12,-.22,-.02,.03)}});box('inner',0,1.12,.06,.08,-.34,0);box('walnut',0,1.12,.4,.425,-.34,.02);box('walnut',-.0,.018,0,.4,-.34,.0);box('walnut',1.1,1.12,0,.4,-.34,0);box('inner',0,1.12,.08,.4,-.34,-.33);soft('sand',.01,1.11,.425,.5,-.33,.01,.03);for(let i=0;i<4;i++)rod('brass',.2+i*.24,1.2,-.35,.2+i*.24,1.2,-.28,.008)});
+ rug('rugG',.2,.95,9.95,10.45);
+ // shoe rack outside
+ at(2.2,10.9,0,()=>{at(-1.05,.36,0,()=>{for(let i=0;i<3;i++)opn('lift0',.02,.06+i*.36,0,.75,'Shoe rack outside','Closed racks, so it stays neat in the passage. Ask the society if it may stand there.',()=>{box('oak',0,1.01,0,.34,0,.02)});carcass(0,1.05,.04,1.12,.3,[.36,.72]);box('oak',-.01,1.06,1.16,1.18,-.31,.03)})});
+}
+function wardrobe(W,H,loft,k,mat,o){const d=o.d||.58,w=W/k;box('gapm',0,W,0,.08,-d+.04,-.05);const hm=o.hm||'black';
+ for(let i=0;i<k;i+=2){const q=Math.min(2,k-i),x=i*w,ww=w*q;const t=(i/2)%2;cabinet(x,ww,.08,H-.08,d,{mat,inner:o.inner,leaves:q,led:1,hm,hl:o.hl||.5,label:o.label+(t?': hanging':': shelves and hanging'),note:o.notes[t],shelves:t?[.3]:[.35,.7,1.05],fill:(x,WW,y)=>{if(t){clothes(x,WW,y+H-.3,-.28);folded(x,WW,y,-.25)}else{folded(x,WW,y+.35,-.25);folded(x,WW,y+.7,-.25);soft('navy',x+.05,x+WW*.6,y,y+.26,-.42,-.1,.06);clothes(x,WW,y+H-.2,-.28)}}});
+  if(loft)cabinet(x,ww,H,loft,d,{mat,inner:o.inner,leaves:q,hm,top:1,hl:.1,label:o.label+' loft',note:'Suitcases, blankets and things you rarely need.',fill:(x,WW,y)=>{soft('blue',x+.06,x+WW*.55,y,y+.28,-.45,-.1,.05);soft('cream',x+WW*.6,x+WW-.04,y,y+.2,-.45,-.1,.05)}})}}
+function parents(){roomNow='parents';
+ at(5.39,4.9,0,()=>wardrobe(3.06,2.0,.46,6,'teak',{hm:'brass',label:'Polished wardrobe',notes:['Folded clothes, shelves and a bag space. This is the open section that now gets proper doors.','Full-height hanging for saris, shirts and coats.']}));
+ rug('rug',5.6,7.95,6.0,7.9);bed(5.98,7.48,6.5,8.43,'s',{base:'teak',duvet:'cream',throw:'terra',head:'sand',cush:'terra'});
+ box('oak',5.4,8.42,.0,1.25,8.425,8.444);box('led',5.5,8.1,1.25,1.262,8.425,8.44);glow([8.1,1.26,8.442],[5.5,1.26,8.442],[5.5,1.9,8.442],[8.1,1.9,8.442]);
+ for(const x of[5.46,7.56]){at(x,8.04,PI,()=>{at(-.42,0,0,()=>{drawers(0,.42,.12,.38,.36,[{h:.5,label:'Bedside drawer',note:'Medicines, glasses and chargers.',fill:(x,w,y)=>box('paper',x+.02,x+.2,y,y+.03,-.2,-.06)},{h:.5,label:'Bedside drawer',note:'Books and papers.',fill:(x,w,y)=>box('brown',x+.02,x+.2,y,y+.04,-.2,-.06)}],{mat:'teak'});box('teak',-.01,.43,.5,.52,-.37,.02)})});cyl('brass',x+.21,.52,8.24,.05,.012);cyl('brass',x+.21,.52,8.24,.01,.22);cyl('lamp',x+.21,.7,8.24,.1,.16,.07,24);}
+ at(8.44,6.2,-PI/2,()=>{curtain('sand',.02,.35,-.0);curtain('sand',1.6,1.95,0)});
+ at(8.46,6.7,-PI/2,()=>{soft('porc',0,.9,2.18,2.45,-.02,.2,.04);box('char',.05,.85,2.2,2.215,.2,.203)});
+}
+function harit(){roomNow='harit';
+ at(5.97,2.97,PI/2,()=>wardrobe(2.88,2.1,.36,6,'char',{inner:'walnut',label:'Wardrobe',notes:['Three big drawers zone, shelves and a bag space.','Shirts, jackets and trousers on a full rail.']}));
+ rug('rugG',6.3,8.2,.5,2.2);bed(7.02,8.43,-.48,1.5,'n',{base:'char',duvet:'grey',throw:'dark',head:'dark',cush:'grey'});box('walnut',7.0,8.47,.0,1.15,-.5,-.485);box('led',7.0,8.47,1.15,1.162,-.5,-.48);glow([7.0,1.16,-.498],[8.47,1.16,-.498],[8.47,1.8,-.498],[7.0,1.8,-.498]);
+ for(let i=0;i<2;i++){box('black',7.2+i*.6,7.6+i*.6,1.4,1.95,-.5,-.48);box(['red','navy'][i],7.23+i*.6,7.57+i*.6,1.43,1.92,-.48,-.476);box('paper',7.28+i*.6,7.52+i*.6,1.5,1.56,-.476,-.474)}
+ at(5.45,.1,0,()=>{curtain('grey',.55,.75,-.0);curtain('grey',1.3,1.5,0)});at(5.95,.06,0,()=>soft('porc',0,.9,2.2,2.46,0,.2,.04));
+ // L desk
+ box('walnut',6.8,8.45,.72,.76,3.58,4.18);box('walnut',7.87,8.45,.72,.76,2.84,3.58);at(7.22,3.64,PI,()=>drawers(0,.4,.02,.69,.5,[{h:.3,label:'Desk drawer',note:'Pens, cables and cards.'},{h:.7,label:'Desk drawer',note:'Camera gear and batteries.',fill:(x,w,y)=>soft('black',x+.05,x+.22,y,y+.12,-.25,-.1,.02)}],{mat:'char',inner:'char'}));at(7.93,2.88,-PI/2,()=>drawers(0,.45,.02,.69,.5,[{h:.5,label:'Printer drawer',note:'Printer paper and ink.'},{h:.5,label:'Desk drawer',note:'Hard drives and papers.'}],{mat:'char',inner:'char'}));
+ box('screen',7.28,7.98,.95,1.36,4.02,4.045);box('black',7.6,7.66,.76,1.1,4.05,4.07);box('black',7.5,7.76,.76,.77,3.98,4.12);box('char',7.35,7.8,.76,.775,3.72,3.86);box('led',6.85,8.4,1.5,1.51,4.16,4.18);glow([8.44,1.5,4.182],[6.82,1.5,4.182],[6.82,.8,4.182],[8.44,.8,4.182]);box('walnut',6.82,8.44,1.5,1.53,3.98,4.18);soft('white',8.0,8.4,.76,.96,3.0,3.35,.03);
+ officeChair(7.5,3.3,0);
+ at(6.76,3.68,PI,()=>cabinet(0,.52,.02,2.4,.5,{mat:'mirror',inner:'char',handle:'none',led:1,label:'Gear column',note:'Full mirror outside. Helmet, gym bag and supplements inside.',shelves:[.4,.8,1.2,1.6,2],fill:(x,w,y)=>{soft('navy',x+.03,x+.45,y,y+.28,-.4,-.1,.08);soft('dark',x+.06,x+.4,y+.4,y+.68,-.35,-.1,.06);ball('yellow',x+.24,y+.95,-.25,.13);jars(x,w,y+1.2,-.2,.06,.22,2);soft('red',x+.05,x+.35,y+1.6,y+1.8,-.35,-.1,.05)}}));
+}
+function bath(x0,x1,z0,z1,tile,wm,bx,tx,sz){roomNow='wash';// walk in: basin right, shower ahead, toilet left. No glass
+ at(bx+.62,z1-.08,PI,()=>{at(0,.42,0,()=>{drawers(0,.62,.42,.4,.4,[{h:1,label:'Basin drawer',note:'Soap, shampoo and cleaning things off the floor.',fill:(x,w,y)=>{cyl('blue',x+.1,y,-.18,.03,.15);cyl('paper',x+.2,y,-.18,.03,.12)}}],{mat:wm});box('top',-.01,.63,.82,.86,-.41,.02)});soft('porc',.1,.52,.86,.94,.06,.36,.04);cyl('dsteel',.31,.942,.2,.12,.003,.12);tap(.31,.86,.03,'black');box('black',.02,.6,1.1,1.95,-.02,.01);box('mirror',.035,.585,1.115,1.935,.01,.014);box('led',0,.62,1.95,1.962,-.02,.0);glow([.0,1.96,-.018],[.62,1.96,-.018],[.62,2.4,-.018],[0,2.4,-.018])});
+ // toilet
+ at(tx,z0+.07,0,()=>{soft('porc',-.19,.19,.2,.4,.12,.62,.09);soft('porc',-.195,.195,.4,.43,.1,.63,.02);box('porc',-.2,.2,0,1.1,0,.12);box('dsteel',-.09,.09,.85,.95,.12,.125)});rod('black',tx-.33,.55,z0+.08,tx-.33,.75,z0+.1,.012);
+ // open bath corner on the right wall: shower, tap, bucket, drain
+ const zc=sz;at(x1-.06,zc,-PI/2,()=>{rod('black',0,2.1,0,0,2.1,.34,.012);cyl('black',0,2.06,.36,.11,.02,.11,28);box('black',-.05,.05,1.0,1.15,0,.04);rod('black',.12,1.1,.03,.12,1.6,.04,.009);rod('black',0,.6,0,0,.6,.12,.014);box('led',-.45,.45,1.5,1.508,.0,.02);box(wm,-.45,.45,1.2,1.22,0,.1);for(let i=0;i<4;i++)cyl(['brown','paper','brown','char'][i],-.35+i*.1,1.22,.05,.03,.16,.028);glow([-.45,1.5,.004],[.45,1.5,.004],[.45,1.22,.004],[-.45,1.22,.004]);cyl('white',.02,0,.4,.12,.26,.15);cyl('blue',.02,.25,.4,.145,.006,.145);box('dsteel',-.5,.5,.001,.004,.04,.1)});
+}
+function washrooms(){bath(8.575,10.395,1.905,3.795,'tileG','walnut',9.0,9.83,2.85);bath(8.575,10.395,3.905,5.645,'tileS','oak',9.62,9.29,4.55);roomNow='wash';
+ // common washroom, smaller
+ at(2.44,3.14,0,()=>{at(0,.38,0,()=>{drawers(0,.52,.42,.4,.34,[{h:1,label:'Basin drawer',note:'Hand soap and towels for guests.'}],{mat:'oak'});box('top',-.01,.53,.82,.86,-.35,.02)});soft('porc',.08,.44,.86,.93,.06,.32,.04);tap(.26,.86,.02,'black');box('mirror',.03,.49,1.1,1.8,-.01,.0)});
+ at(3.35,4.17,PI,()=>{soft('porc',-.18,.18,.2,.4,.1,.56,.09);soft('porc',-.185,.185,.4,.43,.08,.57,.02);box('porc',-.19,.19,0,1.05,0,.1);box('dsteel',-.08,.08,.8,.9,.1,.105)});
+}
+function office(){roomNow='store';
+ at(2.43,.66,0,()=>wardrobe(1.32,2.0,.46,2,'teak',{hm:'brass',label:'File cupboard',notes:['The wooden wardrobe he already has, polished: files, papers and a locker.','']}));
+ // desk under the window
+ box('walnut',3.85,5.24,.72,.76,.07,.68);at(5.22,.66,0,()=>at(-.42,0,0,()=>drawers(0,.4,.02,.69,.52,[{h:.28,label:'Desk drawer',note:'Pens, stamps and cheque books.',fill:(x,w,y)=>box('blue',x+.03,x+.2,y,y+.02,-.25,-.1)},{h:.72,label:'File drawer',note:'Hanging files.',fill:(x,w,y)=>books(x,w,y,-.2)}],{mat:'walnut'})));box('black',3.87,3.9,0,.72,.1,.64);
+ box('screen',4.2,4.72,.86,1.18,.16,.18);box('black',4.4,4.52,.76,.9,.15,.17);box('char',4.28,4.66,.76,.772,.38,.5);cyl('brass',5.05,.76,.25,.06,.012);rod('brass',5.05,.76,.25,5.05,1.1,.25,.008);cyl('lamp',4.98,1.06,.28,.06,.06,.03);plant(4.0,.76,.22,.7,'white');officeChair(4.45,1.02,PI);
+ // low shelf on the right wall
+ at(4.97,1.35,-PI/2,()=>{cabinet(0,1.1,.06,.7,.28,{mat:'walnut',leaves:2,label:'Low cupboard',note:'Printer inside, papers beside it.',shelves:[.34],fill:(x,w,y)=>{books(x+.02,w*.6,y+.34,-.14);soft('white',x+.5,x+.95,y,y+.18,-.25,-.03,.02)}});box('walnut',-.01,1.11,.76,.78,-.29,.02);plant(.2,.78,-.14,.9,'clay')});box('black',5.22,5.25,1.3,1.8,1.55,2.25);box('paper',5.215,5.22,1.33,1.77,1.58,2.22);
+ // sofa-cum-bed on the left wall; slides open
+ rug('rug',2.9,4.5,1.2,2.8);at(2.45,2.98,PI/2,()=>{const W=1.95;soft('sofa',0,W,.1,.34,0,.82,.04);soft('sofa',0,W,.3,.82,0,.2,.06);for(const a of[0,W-.14])soft('sofa',a,a+.14,.3,.58,0,.82,.05);for(let i=0;i<2;i++)soft('sofa2',.15+i*.83,.97+i*.83,.33,.46,.18,.82,.05);soft('terra',.2,.56,.46,.76,.22,.34,.06,.2);soft('navy',1.4,1.76,.46,.76,.22,.34,.06,-.2);
+  opn('slide',.15,.06,.8,.72,'Sofa-cum-bed','Pull the base out and it becomes a bed about 5 ft wide for guests.',()=>{box('walnut',0,1.65,.02,.24,0,.02);box('inner',.02,1.63,.02,.06,-.74,0);soft('sheet',.01,1.64,.06,.24,-.74,-.005,.04)})});
+}
+// ---------- today: simple blocks, red = goes or moves
+function today(){for(const[l,x0,x1,z0,z1,y0,y1,c]of items()){const k='n'+c;if(c===LED)continue;if(!M[k]&&c!=='glass')std(k,c,{r:.8});const Y=y1>=1.45?2.1:y1;soft(c==='glass'?'glass':k,x0,x1,y0,Y,z0,z1,.012)}}
+// ceiling, only while standing inside
+function ceiling(){const keep=B;B=EX;const b=.38;for(const f of[[.0,5.31,4.24,8.46],[0,2.8,8.46,10.8],[2.8,8.3,8.46,10.8],[5.31,8.52,4.24,8.5],[5.31,8.52,0,4.24],[6.95,8.52,-.56,0],[2.35,5.31,0,3.07],[8.52,10.45,1.85,3.85],[8.52,10.45,3.85,5.7],[2.35,4.26,3.07,4.24],[4.26,5.31,3.07,4.24]]){const[x0,x1,z0,z1]=f;box('ceil',x0,x1,WH+.06,WH+.08,z0,z1);if(S.s==='new'&&x1-x0>2.2&&z1-z0>2.2){for(const a of[[x0,x1,z0,z0+b],[x0,x1,z1-b,z1],[x0,x0+b,z0+b,z1-b],[x1-b,x1,z0+b,z1-b]])box('ceil',a[0],a[1],WH-.012,WH+.0,a[2],a[3]);for(const a of[[x0+b,x1-b,z0+b-.02,z0+b],[x0+b,x1-b,z1-b,z1-b+.02],[x0+b-.02,x0+b,z0+b,z1-b],[x1-b,x1-b+.02,z0+b,z1-b]])box('led',a[0],a[1],WH+.005,WH+.02,a[2],a[3]);}
+  const nx=Math.max(1,Math.round((x1-x0)/1.5)),nz=Math.max(1,Math.round((z1-z0)/1.5));for(let i=0;i<nx;i++)for(const z of nz>1?[z0+b/2,z1-b/2]:[(z0+z1)/2])cyl('lamp',x0+(x1-x0)*(i+.5)/nx,WH-.016,z,.04,.004,.04,20)}ceilG=new T3.Group();bake(B,ceilG);ceilG.traverse(m=>{m.castShadow=false});root.add(ceilG);B=keep;ceilG.visible=inside}
+
+// ---------- lights
+const area=[[.5,2.6,4.8,7.8,17],[2.8,4.9,4.7,7.6,17],[.5,2.3,8.8,10.4,10],[3.3,5.2,8.8,10,13],[5.7,7.9,9.1,10.1,14],[5.8,8.1,5.2,8,19],[5.9,8.1,.7,3.7,19],[2.8,4.9,.6,2.6,15],[8.9,10.1,2.2,3.5,8],[8.9,10.1,4.2,5.3,8],[2.7,5.0,3.4,3.9,6]];
+const spots=area.map(a=>{const s=new T3.SpotLight(lin('#ffd2a0'),a[4],9,1.33,1,2);s.castShadow=true;s.shadow.mapSize.set(phone?512:1024,phone?512:1024);s.shadow.camera.near=.12;s.shadow.camera.far=9;s.shadow.bias=-.0012;s.shadow.normalBias=.015;s.position.set((a[0]+a[1])/2,2.95,(a[2]+a[3])/2);s.target.position.set((a[0]+a[1])/2,0,(a[2]+a[3])/2);scene.add(s,s.target);return s});spots[6].color.copy(lin('#ffe9d2'));spots[8].color.copy(lin('#ffe2c4'));
+const sky=new T3.DirectionalLight(lin('#dfe6f2'),.5);sky.castShadow=true;sky.shadow.mapSize.set(2048,2048);Object.assign(sky.shadow.camera,{left:-8.5,right:8.5,top:8.5,bottom:-8.5,near:1,far:40});sky.shadow.bias=-.0008;sky.shadow.normalBias=.02;sky.target.position.set(5.2,0,5.6);scene.add(sky,sky.target);
+{const e=new T3.Scene(),bg=new T3.Mesh(new T3.BoxGeometry(10,6,10),new T3.MeshBasicMaterial({color:lin('#6b5948'),side:T3.BackSide}));e.add(bg);for(const[x,z]of[[-2,-2],[2,-2],[-2,2],[2,2]]){const q=new T3.Mesh(new T3.BoxGeometry(1.4,.1,1.4),new T3.MeshBasicMaterial({color:lin('#ffe0b8').multiplyScalar(6)}));q.position.set(x,2.9,z);e.add(q)}const p=new T3.PMREMGenerator(R);scene.environment=p.fromScene(e,.03).texture;p.dispose()}
+const ground=new T3.Mesh(new T3.PlaneGeometry(90,90),new T3.MeshStandardMaterial({color:lin('#57565a'),roughness:.95}));ground.rotation.x=-PI/2;ground.position.set(5,-.1,5);ground.receiveShadow=true;scene.add(ground);
+const halton=(i,b)=>{let f=1,r=0;while(i>0){f/=b;r+=f*(i%b);i=Math.floor(i/b)}return r};
+let inside=false;
+function mood(){const day=S.l==='day';sky.intensity=day?2.1:.9;sky.color.copy(lin(day?'#fff4e4':'#cfdcf2'));spots.forEach((s,i)=>s.intensity=area[i][4]*(day?.55:1));M.sky.color.copy(lin(day?'#dfeaf3':'#1d2534')).multiplyScalar(day?1.5:1);const c=day?'#8d8983':'#3f3e42';scene.background=lin(c);ground.material.color.copy(lin(day?'#9a958d':'#6a696d'));const E=inside?(day?.62:.6):(day?.42:.36);for(const k in M)if(M[k].isMeshStandardMaterial)M[k].envMapIntensity=k==='mirror'?1.6:E;ground.material.envMapIntensity=.22;scene.fog=null}
+function jitter(i){area.forEach((a,k)=>{const u=i<0?.5:halton(i+1+k*7,2),w=i<0?.5:halton(i+1+k*7,3),x=a[0]+(a[1]-a[0])*u,z=a[2]+(a[3]-a[2])*w;spots[k].position.set(x,2.95,z);spots[k].target.position.set(x,0,z)});
+ let u=i<0?.12:halton(i+1,5),f=i<0?.6:halton(i+1,7)*2*PI;const r=Math.sqrt(u)*.93,y=Math.sqrt(1-r*r);sky.position.set(5.2+Math.cos(f)*r*16,Math.max(.4,y)*16,5.6+Math.sin(f)*r*16)}
+
+// ---------- progressive picture: each still frame adds one more light position, so shadows turn soft
+const FS='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',qs=new T3.Scene(),qc=new T3.OrthographicCamera(-1,1,1,-1,0,1),qm=new T3.Mesh(new T3.PlaneGeometry(2,2));qm.frustumCulled=false;qs.add(qm);
+const mAcc=new T3.ShaderMaterial({uniforms:{a:{value:null},s:{value:null},k:{value:1}},vertexShader:FS,fragmentShader:'uniform sampler2D a,s;uniform float k;varying vec2 v;void main(){gl_FragColor=mix(texture2D(a,v),min(texture2D(s,v),vec4(12.)),k);}',depthTest:false,depthWrite:false});
+const mOut=new T3.ShaderMaterial({uniforms:{a:{value:null},e:{value:1},px:{value:new T3.Vector2()}},vertexShader:FS,depthTest:false,depthWrite:false,fragmentShader:`uniform sampler2D a;uniform float e;uniform vec2 px;varying vec2 v;
+vec3 ac(vec3 c){c*=e/.6;const mat3 i=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777);const mat3 o=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=i*c;vec3 A=c*(c+.0245786)-.000090537;vec3 B=c*(.983729*c+.4329510)+.238081;return clamp(o*(A/B),0.,1.);}
+void main(){vec3 c=texture2D(a,v).rgb;vec3 b=vec3(0.);for(int i=0;i<12;i++){float t=float(i)*2.39996;float r=sqrt(float(i)+.5)*4.5;b+=max(texture2D(a,v+vec2(cos(t),sin(t))*r*px).rgb-1.1,0.);}c+=min(b/12.,vec3(2.))*.22;c=ac(c);c=mix(c*12.92,1.055*pow(max(c,vec3(.0031308)),vec3(1./2.4))-.055,step(.0031308,c));vec2 q=v-.5;c*=1.-dot(q,q)*.28;gl_FragColor=vec4(c,1.);}`});
+let rs,ra,rb,n2=0,w=1,h=1,moving=0,anim=null,raf=0;const NS=phone?40:72;
+function size(){w=st.clientWidth;h=st.clientHeight;const pr=Math.min(phone?1.5:1.6,devicePixelRatio||1);R.setPixelRatio(pr);R.setSize(w,h,false);const W=Math.floor(w*pr),H=Math.floor(h*pr);[rs,ra,rb].forEach(t=>t&&t.dispose());const o={type:T3.HalfFloatType,minFilter:T3.LinearFilter,magFilter:T3.LinearFilter};rs=new T3.WebGLRenderTarget(W,H,{...o,samples:2});ra=new T3.WebGLRenderTarget(W,H,{...o,depthBuffer:false});rb=new T3.WebGLRenderTarget(W,H,{...o,depthBuffer:false});mOut.uniforms.px.value.set(1/W,1/H);cam.aspect=w/h;cam.updateProjectionMatrix();n2=0}
+function shot(i){if(i<0){cam.clearViewOffset()}else{const W=rs.width,H=rs.height;cam.setViewOffset(W,H,halton(i+1,2)-.5,halton(i+1,3)-.5,W,H)}
+ if(i>=0||dirtyS){jitter(i);R.shadowMap.needsUpdate=true;dirtyS=i>=0}
+ R.setRenderTarget(rs);R.render(scene,cam);qm.material=mAcc;mAcc.uniforms.a.value=ra.texture;mAcc.uniforms.s.value=rs.texture;mAcc.uniforms.k.value=i<=0?1:1/(i+1);R.setRenderTarget(rb);R.render(qs,qc);[ra,rb]=[rb,ra]}
+function out(){qm.material=mOut;mOut.uniforms.a.value=ra.texture;mOut.uniforms.e.value=inside?(S.l==='day'?1.15:1.5):(S.l==='day'?.8:.95);R.setRenderTarget(null);R.render(qs,qc)}
+let dirtyS=true;
+function wake(){n2=0;if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;let busy=false;const now=performance.now();
+ if(anim){const u=Math.min(1,(now-anim.s)/900),e=u*u*(3-2*u);cam.position.lerpVectors(anim.a,anim.b,e);ctl.target.lerpVectors(anim.c,anim.d,e);cam.fov=anim.f0+(anim.f1-anim.f0)*e;cam.updateProjectionMatrix();cam.lookAt(ctl.target);busy=true;if(u>=1){anim=null;ctl.enabled=true;ctl.update()}}
+ for(const o of opens)if(Math.abs(o.to-o.t)>.001){o.t+=(o.to-o.t)*.16;if(Math.abs(o.to-o.t)<.002)o.t=o.to;pose(o);busy=true;dirtyS=true}
+ if(busy||now-moving<140){n2=0;shot(-1);out();raf=requestAnimationFrame(tick);return}
+ if(n2<NS){shot(n2);n2++;out();raf=requestAnimationFrame(tick)}else dirtyS=true}
+function pose(o){const a=o.amt*o.t;if(o.kind==='hinge')o.inner.rotation.y=a;else if(o.kind==='lift')o.inner.rotation.x=a;else if(o.kind==='lift0')o.inner.rotation.x=a;else o.inner.position.z=a}
+ctl.addEventListener('change',()=>{if(anim)return;moving=performance.now();wake()});
+
+// ---------- views
+const VW={house:{n:'Whole house'},
+hall:{c:[2.65,7.2],w:5.6,h:6.9,v:[['From the main door',[.6,1.6,10.45],[2.0,1.15,5.2]],['Window table',[2.9,1.5,6.9],[1.1,.75,4.7]],['TV from the sofa',[1.45,1.2,5.95],[1.9,1.1,10.7]],['Sofas',[1.9,1.55,10.25],[1.4,.6,6.2]],['Crockery showcase',[3.2,1.5,7.6],[5.25,1.1,6.5]]]},
+kitchen:{c:[5.5,9.5],w:5.7,h:2.9,v:[['From the hall',[3.35,1.7,6.75],[4.95,.95,9.9]],['Hob and masala',[4.9,1.5,8.95],[4.25,1.12,10.5]],['Appliance side',[5.35,1.5,9.25],[3.0,1.15,9.85]],['Sink and gallery door',[4.2,1.6,9.65],[6.95,1.0,9.75]],['Gallery',[7.95,1.6,8.75],[7.5,.85,10.4]],['Fridge and pantry',[3.9,1.6,10.2],[5.95,1.0,8.9]],['Island',[3.0,1.5,6.35],[4.6,.75,8.4]]]},
+parents:{c:[6.9,6.4],w:3.4,h:4.5,v:[['From the door',[5.6,1.6,5.2],[7.2,.85,7.9]],['Wardrobe',[7.9,1.55,7.9],[6.6,1.15,4.9]]]},
+harit:{c:[6.9,1.85],w:3.4,h:4.9,v:[['From the door',[6.3,1.62,3.5],[7.6,.8,.4]],['Wardrobe and desk',[8.25,1.6,1.85],[6.3,1.0,3.4]]]},
+store:{c:[3.83,1.55],w:3.1,h:3.3,v:[['From the door',[4.95,1.6,2.85],[3.2,.75,.9]],['Sofa-cum-bed',[4.75,1.7,1.75],[2.6,.35,2.1]]]},
+wash:{c:[9.48,3.78],w:2.2,h:4.1,v:[["Harit's washroom",[8.7,1.6,2.45],[9.9,.95,2.9]],["Parents' washroom",[8.7,1.6,5.2],[9.9,.95,4.5]]]}};
+function where(){const r=VW[S.r]||VW.house,i=S.v|0;if(S.r!=='house'&&S.v>=0&&r.v[i]){let q=r.v[i];const p=typeof q[1]==='function'?q[1](S):[q[1],q[2]];const P=new T3.Vector3(...p[0]),D=new T3.Vector3(...p[1]).sub(P).normalize();return{p:P,t:P.clone().addScaledVector(D,.35),f:cam.aspect<.9?78:62,in:true}}
+ const c=S.r==='house'?[5.2,5.55]:r.c,W=S.r==='house'?12.6:r.w+1.1,H=S.r==='house'?14.1:r.h+1.5,f=S.r==='house'?42:48,t=Math.tan(f*PI/360),d=Math.max(H/2/t,W/2/t/cam.aspect)+1.6;const tilt=S.r==='house'?.05:.1;return{p:new T3.Vector3(c[0],d*Math.cos(tilt),c[1]+d*Math.sin(tilt)),t:new T3.Vector3(c[0],S.r==='house'?0:.4,c[1]),f,in:false}}
+function go(cut){const q=where();inside=q.in;if(ceilG)ceilG.visible=inside;mood();ctl.rotateSpeed=inside?-.35:.5;ctl.minPolarAngle=inside?.7:0;ctl.maxPolarAngle=inside?2.4:1.3;dirtyS=true;if(S.s==='new'&&S.r!=='house')opens.forEach(o=>{if(o.room==='doors'&&o.label!=='Main door')o.to=inside&&S.r!=='hall'&&S.r!=='kitchen'?0:.75});
+ if(cut||matchMedia('(prefers-reduced-motion:reduce)').matches){anim=null;cam.position.copy(q.p);ctl.target.copy(q.t);cam.fov=q.f;cam.updateProjectionMatrix();ctl.enabled=true;ctl.update()}else{ctl.enabled=false;anim={a:cam.position.clone(),b:q.p,c:ctl.target.clone(),d:q.t,f0:cam.fov,f1:q.f,s:performance.now()}}wake()}
+function zoom(k){if(inside){const d=new T3.Vector3().subVectors(ctl.target,cam.position).setY(0).normalize().multiplyScalar(k<1?.35:-.35);const p=cam.position.clone().add(d);if(p.x>.2&&p.x<10.3&&p.z>.2&&p.z<10.6){cam.position.copy(p);ctl.target.add(d)}}else{const q=cam.position.clone().sub(ctl.target).multiplyScalar(k);q.clampLength(3,44);cam.position.copy(ctl.target).add(q)}ctl.update();moving=performance.now();wake()}
+function build(){const was={};opens.forEach((o,i)=>{if(o.to)was[o.room+i]=1});if(root){scene.remove(root);root.traverse(m=>m.geometry&&m.geometry.dispose())}root=new T3.Group();scene.add(root);opens=[];T=new T3.Matrix4();B=mk();EX=mk();look();shell();if(S.s==='new'){kitchen();hall();parents();harit();washrooms();office()}else today();
+ bake(B,root);ceiling();
+ // inner room doors start ajar so you can look through
+ opens.forEach((o,i)=>{if(o.room==='doors'&&o.label!=='Main door'&&S.s==='new'){o.t=o.to=.75}if(was[o.room+i]){o.t=o.to=1}pose(o)});root.updateMatrixWorld(true);mood();dirtyS=true;wake()}
+const list=()=>opens.filter(o=>o.room===S.r);
+function set(o,v){o.to=v?1:0;wake()}
+// pick
+const ray=new T3.Raycaster(),pt=new T3.Vector2();let dn=null;
+const hit=e=>{const r=R.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);cam.clearViewOffset();cam.updateMatrixWorld();ray.setFromCamera(pt,cam);const q=ray.intersectObject(root,true).find(i=>i.object.visible&&!(i.object.material===M.glow)&&(i.object!==0)&&!(ceilG&&!ceilG.visible&&ceilG.children.includes(i.object)));return q&&q.object.userData.o};
+R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const o=hit(e);if(o){set(o,!o.to);hooks.opened(o)}});
+let hv=0;R.domElement.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'||performance.now()-hv<90)return;hv=performance.now();R.domElement.style.cursor=hit(e)?'pointer':'grab'});
+R.domElement.addEventListener('webglcontextlost',e=>e.preventDefault());R.domElement.addEventListener('webglcontextrestored',()=>{size();build();go(true)});
+size();build();go(true);new ResizeObserver(()=>{if(st.clientWidth&&(st.clientWidth!==w||st.clientHeight!==h)){size();go(true)}}).observe(st);
+return{build,go,zoom,list,set,views:r=>(VW[r].v||[]).map(v=>v[0]),settle(k=40){const t=performance.now();if(anim){go(true)}opens.forEach(o=>{o.t=o.to;pose(o)});for(let i=0;i<k;i++){shot(i)}n2=NS;out();return Math.round(performance.now()-t)},info:()=>R.info.render,opens:()=>opens,R}
+}
+
+// ---- controls
+let H=null,note='';
+$('#rooms').innerHTML=ROOMS.map(r=>`<button id="v-${r.id}" data-r="${r.id}">${esc(r.n)}</button>`).join('');
+function parts(){const l=H&&S.s==='new'&&S.r!=='house'?H.list():[],m=new Map();for(const o of l)m.has(o.label)?m.get(o.label).push(o):m.set(o.label,[o]);$('#store').hidden=!l.length;$('#parts').innerHTML=[...m].map(([k,v],i)=>`<button data-p="${esc(k)}" aria-pressed="${v.some(o=>o.to)}">${esc(k)}</button>`).join('')}
+function ui(){for(const[a,v]of[['s',S.s],['k',S.k],['t',S.t],['r',S.r],['l',S.l]])document.querySelectorAll(`button[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===v));$('#mbtn').setAttribute('aria-pressed',S.m);$('#cap').textContent=note||CAP[S.r][S.s==='new'?1:0];
+$('#views').innerHTML=H&&S.r!=='house'?['From above',...H.views(S.r)].map((n,i)=>`<button data-v="${i-1}" aria-pressed="${S.v===i-1}">${esc(n)}</button>`).join(''):'';try{localStorage.setItem('house-v2',JSON.stringify(S))}catch(e){}}
+const say=o=>{note=o.label+(o.note?': '+o.note:'')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;note='';
+if(b.id==='zi'||b.id==='zo')return H&&H.zoom(b.id==='zi'?.82:1.22);
+if(b.id==='mbtn'){S.m=!S.m;ui();return plan()}
+if(b.id==='oa'||b.id==='ca'){H.list().forEach(o=>H.set(o,b.id==='oa'));ui();return parts()}
+if(d.p){const l=H.list().filter(o=>o.label===d.p),v=!l.some(o=>o.to);l.forEach(o=>H.set(o,v));say(l.find(o=>o.note)||l[0]);ui();b.setAttribute('aria-pressed',v);return}
+if(d.v!==undefined){S.v=+d.v;ui();return H.go()}
+if(d.r){S.r=d.r;S.v=-1;ui();parts();return H&&H.go()}
+if(d.l){S.l=d.l;ui();return H&&H.go(true)}
+if(d.s)S.s=d.s;else if(d.k){S.k=d.k;S.s='new';if(d.go){S.r=d.go;S.v=1;$('#stage').scrollIntoView()}}else return;
+if(H){H.build();if(d.go)H.go(true)}ui();plan();parts()});
+if(!LOOK[S.k])S.k='warm';if(!CAP[S.r])S.r='house';S.t='a';ui();plan();
+const boot=()=>{try{H=window.THREE&&THREE.OrbitControls&&THREE.RoundedBoxGeometry?makeHouse($('#stage'),S,{opened(o){say(o);ui();parts()}}):null}catch(e){console.error(e);H=null}if(H){$('#msg').remove();ui();parts()}else $('#msg').textContent='The 3D part did not load here. The drawings and the floor plan below still work.'};
+setTimeout(boot,60);
+window.__h={S,get H(){return H},set(o){Object.assign(S,o);ui();plan();H.build();H.go(true);parts()}};
+}
+</script></body></html>
